@@ -34,9 +34,7 @@ const renderResumeMarkdown = (markdown: string): React.ReactNode => {
       // Bold **text**
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       // Italic *text*
-      .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-      // Inline code `text`
-      .replace(/`([^`]+)`/g, '<code>$1</code>');
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>');
   };
 
   for (let i = 0; i < lines.length; i++) {
@@ -49,34 +47,25 @@ const renderResumeMarkdown = (markdown: string): React.ReactNode => {
       continue;
     }
 
-    // Horizontal rule
-    if (trimmed === '---') {
+    // Section headers
+    if (trimmed.startsWith('# ') || trimmed.startsWith('## ')) {
       flushList();
-      elements.push(<hr key={key++} />);
-      continue;
-    }
-
-    // Headers
-    if (trimmed.startsWith('# ')) {
-      flushList();
+      const Tag = trimmed.startsWith('## ') ? 'h2' : 'h1';
       elements.push(
-        <h1 key={key++} dangerouslySetInnerHTML={{ __html: parseInline(trimmed.slice(2)) }} />
+        <Tag key={key++} dangerouslySetInnerHTML={{ __html: parseInline(trimmed.replace(/^#+ /, '')) }} />
       );
       continue;
     }
 
-    if (trimmed.startsWith('## ')) {
+    // Two-column row: "left || right"
+    if (trimmed.includes(' || ')) {
       flushList();
+      const [left, right] = trimmed.split(' || ');
       elements.push(
-        <h2 key={key++} dangerouslySetInnerHTML={{ __html: parseInline(trimmed.slice(3)) }} />
-      );
-      continue;
-    }
-
-    if (trimmed.startsWith('### ')) {
-      flushList();
-      elements.push(
-        <h3 key={key++} dangerouslySetInnerHTML={{ __html: parseInline(trimmed.slice(4)) }} />
+        <div key={key++} className={styles.row}>
+          <span dangerouslySetInnerHTML={{ __html: parseInline(left) }} />
+          <span dangerouslySetInnerHTML={{ __html: parseInline(right) }} />
+        </div>
       );
       continue;
     }
@@ -105,26 +94,12 @@ const ResumePage: React.FC<ResumePageProps> = ({ onClose }) => {
 
   return (
     <div className={styles.container}>
-      {/* Brutal floating buttons */}
-      <div className={styles.brutalActions}>
-        <button onClick={onClose} className={styles.brutalBtn}>
-          <span className={styles.btnArrow}>&larr;</span>
-          <span className={styles.btnText}>BACK</span>
-        </button>
-        <button onClick={handleDownload} className={`${styles.brutalBtn} ${styles.primary}`}>
-          <span className={styles.btnText}>GET PDF</span>
-          <span className={styles.btnArrow}>&darr;</span>
-        </button>
+      <div className={styles.actions}>
+        <button onClick={onClose} className={styles.btn}>&larr; Back</button>
+        <button onClick={handleDownload} className={styles.btn}>Download PDF</button>
       </div>
 
-      <div className={styles.resumeWrapper}>
-        <div className={styles.resume}>
-          {renderResumeMarkdown(resumeMarkdown)}
-        </div>
-      </div>
-
-      {/* Corner decoration */}
-      <div className={styles.cornerDecor}></div>
+      <div className={styles.resume}>{renderResumeMarkdown(resumeMarkdown)}</div>
     </div>
   );
 };

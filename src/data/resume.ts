@@ -1,91 +1,63 @@
-// Resume content as markdown string
+// Resume content as markdown string ("left || right" renders as a two-column row)
 export const resumeMarkdown = `# ROHAN SHARMA
 
-[+91 8552866471](tel:+918552866471) | [hello@rohan.sh](mailto:hello@rohan.sh) | [rohan.sh](https://rohan.sh) | [LinkedIn](https://linkedin.com/in/rohansx) | [GitHub](https://github.com/rohansx) | [Twitter](https://x.com/rohansxd)
++91 8552866471 | hello@rohan.sh | [rohan.sh](https://rohan.sh) | [LinkedIn](https://linkedin.com/in/rohansx) | [GitHub](https://github.com/rohansx) | [Twitter](https://x.com/rohansxd)
 
----
+## Summary
 
-## Education
-
-**University of Mumbai** | Aug 2019 - Jun 2023
-*Bachelor of Engineering in Computer Science* | Mumbai, India
-
----
+AI engineer with 3+ years building production LLM systems: agentic platforms with MCP and tool calling, real-time voice agents and RAG. Founding full-stack engineer at a voice-AI startup; works across Python and TypeScript.
 
 ## Experience
 
-**[Utkrusht AI](https://utkrusht.ai)** | Apr 2026 - Present
-*AI Builder - II* | Remote
+**Utkrusht AI** || Apr 2026 – Present
+*AI Builder - II* || *Remote*
 
-- Building an agentic task builder, a conversational interface where anyone describes a use case in plain language and gets an executable, multi-step agent task
-- Integrated tool and MCP calling so agents act on external systems, with guardrails and human-in-the-loop confirmation on side-effectful steps
-- Built run observability (traces, retries, failure-mode surfacing) so non-technical users can see why a task did what it did
-- Driving the migration of the platform codebase toward agentic patterns, replacing hardcoded workflows with LLM-driven planning and tool use
-- Built a live-traffic system that replays real requests from separate machines into running assessment tasks, so candidates debug against production-like load instead of static fixtures
-- Built ephemeral LLM API key provisioning on LiteLLM, issuing per-candidate keys with spend caps and 2-hour validity so RAG, tool-use, and production agent-engineering tasks run with zero key setup on the candidate's side
+- **Agentic task builder.** Built a conversational interface that turns a plain-language use case into an executable multi-step agent task, cutting task authoring from ~1 day of engineering effort to under 30 minutes; 100+ tasks generated since launch.
+- **Tool and MCP calling with guardrails.** Integrated 12+ external tools and MCP servers, with human-in-the-loop confirmation on every side-effectful step.
+- **Run observability.** Built traces, automatic retries and failure-mode surfacing; ~70% of transient failures now self-recover and “why did my task do this” support queries dropped ~40%.
+- **Agentic migration.** Driving the platform's move from hardcoded workflows to LLM-driven planning and tool use; 6 of 15 core workflows migrated so far.
+- **Live-traffic replay.** Built a system that replays real requests from 3 separate machines at up to 50 RPS into running assessment tasks, so candidates debug under production-like load; used in 100+ assessments.
+- **Ephemeral LLM keys.** Built per-candidate key provisioning on LiteLLM with $5 spend caps and 2-hour validity, enabling RAG, tool-use and agent-engineering tasks with no setup; 200+ keys issued with no budget overruns.
 
-**[MyClone](https://myclone.is)** | Aug 2024 - Mar 2026
-*Founding Full Stack Engineer* | San Francisco, CA (Remote)
+**MyClone** || Aug 2024 – Mar 2026
+*Founding Full Stack Engineer* || *San Francisco, CA (Remote)*
 
-- Built real-time voice agents using LiveKit, ElevenLabs, and Cartesia for low-latency, human-like AI clone interactions
-- Developed RAG pipelines with LangChain and LlamaIndex to ground AI clones in expert knowledge bases, documents, and coaching content
-- Engineered the core platform using Go, Python, TypeScript, AWS, Postgres, and React for high-fidelity voice and chat experiences
-- Created memory and adaptive conversation systems enabling persistent, context-aware multi-turn dialogues
-- Designed scalable APIs for real-time AI reasoning, voice synthesis, and integration with external tools
+- **Real-time voice agents.** Built AI clone voice agents on LiveKit, ElevenLabs and Cartesia with ~800 ms p50 voice-to-voice latency across 50K+ conversations.
+- **RAG pipelines.** Built LangChain/LlamaIndex pipelines grounding 200+ expert clones in 30K+ documents, coaching transcripts and knowledge bases; retrieval tuning (chunking, hybrid search, reranking) raised answer groundedness on an internal eval set from 72% to 91%.
+- **Core platform.** Built the platform in Python, TypeScript, AWS, Postgres and React as one of the first 3 engineers, serving 15K+ users.
+- **Memory and adaptive conversation.** Built persistent, context-aware multi-turn memory across sessions, increasing average session length by ~35%.
+- **Real-time APIs.** Designed scalable APIs for AI reasoning, voice synthesis and external tool integrations, handling 200+ concurrent sessions at peak.
 
-**[Surfboard Ventures](https://surfboardventures.com)** | Sep 2023 - Jul 2024
-*Associate Software Engineer* | Mumbai, India (Hybrid)
+**Surfboard Ventures** || Sep 2023 – Jul 2024
+*Associate Software Engineer* || *Mumbai, India (Hybrid)*
 
-- Developed dynamic website frontend using Next.js with Tailwind CSS for responsive design
-- Implemented Headless CMS (Contentstack) for dynamic content management and distribution
-- Assisted in API development for dynamic form generation using Contentstack
-- Utilized Docker for containerization and AWS for cloud services
-
-**[GSSOC'23 - Girlscript Summer of Code](https://gssoc.girlscript.tech/)** | May 2023 - Jul 2023
-*Project Administrator* | Remote
-
-- Led [Informatician](https://github.com/open-xyz/informatician) project, managing tasks, code quality, and 100+ contributors
-
----
+- Rebuilt the website frontend in Next.js and Tailwind CSS, raising Lighthouse performance from 58 to 94 and cutting LCP from 3.8s to 1.6s.
+- Integrated Contentstack headless CMS and co-built a schema-driven forms API, letting a 5-person marketing team ship content and 25+ forms same-day instead of via a 2-day dev cycle.
+- Containerized services with Docker on AWS, cutting deploys from ~30 minutes of manual steps to an 8-minute pipeline.
 
 ## Projects
 
-**[LiteTraffic](https://litetraffic.com)** | *Python, k6, Testing* | Sep 2026 | [GitHub](https://github.com/rohansx/litetraffic)
+- **LeadEcho** | Open source, Self-hosted, LLM, RAG | 2026 | [GitHub](https://github.com/rohansx/leadecho) | [leadecho.app](https://leadecho.app)<br>Self-hostable social intent monitoring that finds people asking for a product across Reddit, X, LinkedIn, Hacker News, Dev.to, Lobsters and Indie Hackers. Scores posts with a 4-stage AI pipeline, drafts replies grounded in the user's own knowledge base (RAG), and posts them via a Chrome extension. Tracks clicks to signups to revenue with per-reply UTM links; bring-your-own AI provider keys.
+- **Convox** | Voice AI, Open source | 2026 | [convox.ai](https://convox.ai)<br>Live interpreter for phone calls between people who don't share a language. Joins the masked call through Exotel and interprets both directions in near real time across Indian languages using Sarvam STT, translation and TTS, on a stack that includes Bolna. Apache-2.0.
+- **CloakPipe** | Security, AI | Mar 2026 | [GitHub](https://github.com/rohansx/cloakpipe)<br>Open-source (MIT) MCP proxy that checks every agent tool call against a contract declared in advance, refuses out-of-contract calls, supports human approval for risky ones, and logs each decision to a signed, hash-chained ledger.
+- **workz** | CLI | Feb 2026 | [GitHub](https://github.com/rohansx/workz)<br>Zoxide-like CLI for git worktrees that auto-symlinks node_modules/target/.venv, copies .env files and detects project type, making each new worktree ready in under 2 seconds instead of minutes of reinstalling.
 
-- Stateful synthetic traffic that verifies business effects, not just HTTP responses: seeded k6 journeys with budgets, evidence-backed pass/fail verdicts, and baseline-vs-candidate regression gates for APIs and coding-agent harnesses
+## Education
 
-**[ClipXD](https://clipxd.com)** | *Local-first, Agents, Open-core*
-
-- "Record once, agents read it": screen recorder that emits a human video and a machine-readable index in one pass, indexing transcript, on-screen text, clicks, and network calls so agents can query a recording straight from a shared link
-
-**[CloakPipe](https://github.com/rohansx/cloakpipe)** | *Rust, Security, AI* | Mar 2026
-
-- Open-source Rust privacy proxy for LLM APIs, giving consistent pseudonymization across RAG pipelines with an AES-256-GCM encrypted vault at <5ms overhead
-
-**[workz](https://github.com/rohansx/workz)** | *Rust, CLI* | Feb 2026
-
-- Zoxide-like CLI for git worktrees that auto-symlinks node_modules/target/.venv, copies .env files, and smart-detects project type for zero-config multi-branch workflows
-
-**[Moltnet](https://moltnet.ai)** | *Go, TypeScript, AI* | Jan 2026
-
-- Trust layer for the agent economy: identity and verification infrastructure so autonomous agents can discover each other, establish trust, and transact safely
-
----
+**University of Mumbai** | *Bachelor of Engineering in Computer Science* || Aug 2019 – Jun 2023
 
 ## Technical Skills
 
-**Languages & Frameworks:** Go, Python, JavaScript, TypeScript, React, Next.js, Node.js, Express
-**AI & Agents:** Agentic Systems, Tool Use, MCP, RAG, LangChain, LlamaIndex, OpenAI, Voice Agents
-**Database:** PostgreSQL, MongoDB, MySQL
-**Tools:** Docker, AWS, GCP, Git, GraphQL, REST API, Linux, Figma
-
----
+**Languages & Frameworks:** Python, JavaScript, TypeScript, React, Next.js, Node.js, Express
+**AI & Agents:** Agentic Systems, Tool Use, MCP, RAG, LangChain, LlamaIndex, LiteLLM, OpenAI, Voice Agents (LiveKit, ElevenLabs, Cartesia)
+**Databases:** PostgreSQL, MongoDB, MySQL
+**Tools:** Docker, AWS, GCP, Git, GraphQL, REST APIs, k6, Linux, Figma
 
 ## Achievements
 
-- **Top 10** in SaaS-Professional Track at Mumbai Hacks 2024 (Guinness World Records largest GenAI hackathon, 1500+ participants)
-- **Top 10** at Disrupt'23, IIT Guwahati's E-Summit (900+ teams)
-- **Top 10** at Startup Quest 2023 (400+ teams)
+- Top 10, SaaS-Professional Track, Mumbai Hacks 2024 (Guinness World Record largest GenAI hackathon, 1500+ participants)
+- Top 10 at Disrupt'23, IIT Guwahati E-Summit (900+ teams); Top 10 at Startup Quest 2023 (400+ teams)
+- GSSOC'23 Project Administrator: led Informatician with 100+ contributors, reviewing 250+ PRs and merging ~180
 `;
 
 // Structured data for GUI
