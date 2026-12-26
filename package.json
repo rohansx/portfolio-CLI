@@ -46,7 +46,8 @@
   "scripts": {
     "start": "react-app-rewired start",
     "build": "react-app-rewired build",
-    "build:vercel": "CI=false && react-scripts build",
+    "build:vercel": "CI=false && react-scripts build && npm run check:bundle",
+    "check:bundle": "! grep -rqF \"${REACT_APP_UPSTASH_REDIS_REST_TOKEN:-no-token-set}\" build",
     "lint": "prettier -w .",
     "test": "react-app-rewired test",
     "test:api": "node --test tests/visits.test.js",

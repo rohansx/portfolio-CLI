@@ -72,6 +72,21 @@ test('GET returns everything and writes nothing', async () => {
   assert.deepEqual(sent.map(([name]) => name), ['PFCOUNT', 'MGET']);
 });
 
+test('works with the REACT_APP_ names already set in Vercel', async () => {
+  delete process.env.UPSTASH_REDIS_REST_URL;
+  delete process.env.UPSTASH_REDIS_REST_TOKEN;
+  process.env.REACT_APP_UPSTASH_REDIS_REST_URL = 'https://old-name.test';
+  process.env.REACT_APP_UPSTASH_REDIS_REST_TOKEN = 'old-name-token';
+  const { fetch } = global;
+  let request;
+  global.fetch = (url, options) => {
+    request = { url, auth: options.headers.Authorization };
+    return fetch(url, options);
+  };
+  assert.equal((await call('POST')).body.visitors, 1);
+  assert.deepEqual(request, { url: 'https://old-name.test/pipeline', auth: 'Bearer old-name-token' });
+});
+
 test('ip addresses are never stored', async () => {
   await call('POST');
   await call('POST', { post: '6' });

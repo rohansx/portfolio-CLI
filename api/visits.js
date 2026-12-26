@@ -10,11 +10,19 @@ const POST_IDS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13'
 const BOTS = /bot|crawl|spider|preview|headless|lighthouse|curl|wget|python/i;
 const DAY_SECONDS = 86400;
 
+// The REACT_APP_ names are the ones already set in Vercel. create-react-app can copy those
+// into the public bundle, so build:vercel fails if the token turns up there.
+const config = () => ({
+  url: process.env.UPSTASH_REDIS_REST_URL || process.env.REACT_APP_UPSTASH_REDIS_REST_URL,
+  token: process.env.UPSTASH_REDIS_REST_TOKEN || process.env.REACT_APP_UPSTASH_REDIS_REST_TOKEN,
+});
+
 async function redis(commands) {
-  const response = await fetch(`${process.env.UPSTASH_REDIS_REST_URL}/pipeline`, {
+  const { url, token } = config();
+  const response = await fetch(`${url}/pipeline`, {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${process.env.UPSTASH_REDIS_REST_TOKEN}`,
+      Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(commands),
@@ -29,7 +37,7 @@ async function redis(commands) {
 
 // A scrambled id that can't be turned back into an ip address, and differs every period.
 const visitorId = (req, period) =>
-  createHmac('sha256', process.env.UPSTASH_REDIS_REST_TOKEN)
+  createHmac('sha256', config().token)
     .update(`${period}|${req.headers['x-real-ip'] || ''}|${req.headers['user-agent']}`)
     .digest('hex')
     .slice(0, 32);

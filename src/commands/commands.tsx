@@ -61,16 +61,10 @@ const SpaceCommand = () => {
   const [error, setError] = useState(false); // Added error state
 
   useEffect(() => {
-    const apiKey = process.env.REACT_APP_NASA_API_KEY;
-    if (!apiKey) {
-      console.error("NASA API key is not defined");
-      setLoading(false);
-      setError(true); // Set error state
-      return;
-    }
-
+    // DEMO_KEY is NASA's public key. Don't read an unset REACT_APP_ variable here: the build
+    // then copies every REACT_APP_ value, the Upstash token included, into the public bundle.
     axios
-      .get(`https://api.nasa.gov/planetary/apod?api_key=${apiKey}`)
+      .get("https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY")
       .then((response) => {
         setApodData(response.data);
         setLoading(false);
@@ -83,7 +77,7 @@ const SpaceCommand = () => {
   }, []);
 
   if (loading) return <LoadingSkeleton message="Loading NASA APOD" type="spinner" />;
-  if (error || !apodData) return <div style={{color: 'var(--red)'}}>Error loading APOD data. Check if NASA_API_KEY is configured.</div>;
+  if (error || !apodData) return <div style={{color: 'var(--red)'}}>Error loading APOD data. Try again later.</div>;
   return (
     <div className="space">
       <h3>{apodData.title}</h3>
