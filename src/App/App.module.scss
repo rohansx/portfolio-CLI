@@ -29,8 +29,8 @@
   position: absolute;
   height: 100%;
   width: 100%;
-  background-color: #0e0e0e;
-  color: #e0e0e0;
+  background-color: var(--s-bg);
+  color: var(--s-fg);
   overflow-y: auto;
 }
 
@@ -391,144 +391,131 @@ $dots: (
 
 /* Blog page styling */
 .blogContainer {
-  max-width: 760px;
+  max-width: 688px;
   width: 100%;
   margin: 0 auto;
-  padding: 40px 20px;
-  font-family: "Inter", sans-serif;
-  background-color: #0e0e0e;
+  padding: 40px 24px;
+  font-family: var(--s-font);
+  background-color: var(--s-bg);
   min-height: 100vh;
-  color: #e0e0e0;
+  color: var(--s-fg);
   box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--s-num);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
 }
 
 .blogHeader {
-  margin-bottom: 40px;
-  background-color: #161616;
-  padding: 24px;
-  border-radius: 8px;
-  color: white;
+  margin-bottom: 36px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--s-rule);
 
   a {
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--s-dim);
     text-decoration: none;
     font-size: 14px;
     display: inline-block;
-    margin-bottom: 15px;
-    transition: color 0.2s;
+    margin-bottom: 28px;
+    text-transform: lowercase;
 
     &:hover {
-      color: rgba(255, 255, 255, 1);
+      color: var(--s-fg);
     }
   }
 }
 
 .blogTitle {
-  font-size: 32px;
-  font-weight: normal;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 600;
   margin: 0 0 8px 0;
-  color: white;
+  color: var(--s-fg);
 }
 
 .blogDate {
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--s-dim);
   font-size: 14px;
   margin: 0;
+  text-transform: lowercase;
+  font-variant-numeric: tabular-nums;
 }
 
-.blogPostsList {
+// Index: one row per post, title left, date right
+.blogList {
   list-style: none;
-  padding: 0;
   margin: 0;
-}
+  padding: 0;
+  text-transform: lowercase;
+  font-variant-numeric: tabular-nums;
 
-.blogPostsTable {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
-  font-family: "Inter", sans-serif;
-
-  .headerRow {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding-bottom: 10px;
-
-    th {
-      text-align: left;
-      font-weight: normal;
-      color: #999;
-      font-size: 14px;
-      padding: 10px 0;
-    }
-  }
-
-  td {
-    padding: 20px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-
-    &.dateColumn {
-      width: 80px;
-      color: #999;
-      font-size: 14px;
-    }
-
-    &.titleColumn a {
-      color: #e0e0e0;
-      text-decoration: none;
-      font-size: 16px;
-
-      &:hover {
-        color: #3291ff;
-      }
-    }
-
-    &.viewsColumn {
-      text-align: right;
-      color: #999;
-      font-size: 14px;
-    }
-  }
-}
-
-.blogPostItem {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  padding: 20px 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-
-  &:hover h3 {
-    color: #0070f3;
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--s-rule);
   }
 
   a {
+    color: var(--s-fg);
+    font-weight: 500;
     text-decoration: none;
-    color: inherit;
-    display: block;
-    flex: 1;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   }
 
-  h3 {
-    margin: 0 0 5px 0;
-    font-size: 18px;
-    font-weight: normal;
-    color: #111;
-    transition: color 0.2s;
-  }
-
-  .postViews {
-    color: #666;
+  span {
+    color: var(--s-dim);
     font-size: 14px;
-    text-align: right;
     white-space: nowrap;
-    margin-left: 20px;
+  }
+}
+
+.blogNext {
+  margin: 48px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--s-rule);
+  color: var(--s-dim);
+  text-transform: lowercase;
+
+  a {
+    color: var(--s-fg);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 }
 
 /* Markdown content styling */
 .markdownContent {
-  color: #e0e0e0;
+  color: var(--s-fg);
   line-height: 1.7;
-  font-family: "Inter", sans-serif;
+  font-family: var(--s-font);
+
+  // undo the terminal theme's global strong/em colours
+  strong {
+    color: inherit;
+    font-weight: 600;
+  }
+
+  em {
+    color: inherit;
+    font-style: italic;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--s-rule);
+    margin: 2.5rem 0;
+  }
 
   h1,
   h2,
@@ -538,13 +525,13 @@ $dots: (
   h6 {
     margin-top: 2em;
     margin-bottom: 0.5em;
-    color: #ffffff;
+    color: var(--s-fg);
     font-weight: 500;
   }
 
   h1 {
     font-size: 1.8rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid var(--s-rule);
     padding-bottom: 0.3rem;
   }
 
@@ -558,29 +545,29 @@ $dots: (
 
   p {
     margin: 1.2rem 0;
-    color: #e0e0e0;
+    color: var(--s-fg);
   }
 
   a {
-    color: #3291ff;
+    color: var(--s-fg);
     text-decoration: none;
     padding-bottom: 1px;
-    border-bottom: 1px solid #3291ff;
+    border-bottom: 1px solid var(--s-dim);
     transition: all 0.2s ease;
 
     &:hover {
-      color: #529dff;
-      border-bottom-color: #529dff;
+      color: var(--s-fg);
+      border-bottom-color: var(--s-fg);
     }
   }
 
   code:not([class*="language-"]) {
-    background-color: #222;
+    background-color: var(--s-raise);
     padding: 0.2rem 0.4rem;
     border-radius: 3px;
     font-family: "JetBrains Mono", monospace;
     font-size: 0.9em;
-    color: #e0e0e0;
+    color: var(--s-fg);
   }
 
   pre.code-block {
@@ -623,23 +610,23 @@ $dots: (
   }
 
   blockquote {
-    border-left: 4px solid #3291ff;
+    border-left: 4px solid var(--s-fg);
     margin: 1.5rem 0;
     padding: 0.5rem 0 0.5rem 1rem;
-    color: #bbbbbb;
-    background-color: #161616;
+    color: var(--s-dim);
+    background-color: var(--s-raise);
   }
 
   ul,
   ol {
     margin: 1rem 0;
     padding-left: 1.5rem;
-    color: #e0e0e0;
+    color: var(--s-fg);
   }
 
   li {
     margin: 0.5rem 0;
-    color: #e0e0e0;
+    color: var(--s-fg);
   }
 
   img {
@@ -672,7 +659,7 @@ $dots: (
 
       /* Fallback styling if Twitter script doesn't load */
       padding: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--s-rule);
       border-radius: 12px;
       background-color: #15202b;
       max-width: 550px;
@@ -717,7 +704,7 @@ $dots: (
     figcaption {
       margin-top: 0.75rem;
       font-size: 0.9rem;
-      color: #999;
+      color: var(--s-dim);
       font-style: italic;
     }
   }
@@ -748,32 +735,33 @@ li a[href*="x.com/"]::before {
 }
 
 .blogFooter {
-  margin-top: 4rem;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--s-rule);
+  font-size: 13px;
+  color: var(--s-dim);
+  text-transform: lowercase;
 
-  .authorName {
-    font-size: 14px;
-    color: #999;
-    margin-bottom: 1rem;
+  a {
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 3px;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 
-  .socialLinks {
-    display: flex;
-    gap: 1rem;
-
-    a {
-      color: #999;
-      font-size: 1.2rem;
-      transition: color 0.2s ease;
-
-      &:hover {
-        color: #3291ff;
-      }
-    }
+  // links that leave the site
+  a[target='_blank']::after,
+  a[href^='mailto:']::after {
+    content: '\00a0↗\fe0e';
+    content: '\00a0↗\fe0e' / ''; // not read aloud
+    font-size: 0.85em;
+    opacity: 0.7;
   }
 }
 
@@ -883,7 +871,6 @@ li a[href*="x.com/"]::before {
 .tweetEmbed {
   width: 100%;
   max-width: 550px;
-  background-color: #191919;
   border-radius: 12px;
   overflow: hidden;
   margin-bottom: 0.5rem;

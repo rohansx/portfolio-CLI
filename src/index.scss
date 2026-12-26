@@ -32,6 +32,46 @@
   --font-size-icon: 14px;
 }
 
+// Site palette (home + blog). The terminal keeps its own variables above.
+@mixin site-light {
+  --s-bg: #f4f7f5;
+  --s-raise: #e8eeea;
+  --s-fg: #141a17;
+  --s-dim: #58655e;
+  --s-rule: #d9e1dc;
+  --s-num: #28694b;
+}
+
+:root {
+  --s-bg: #131313;
+  --s-raise: #1d1d1d;
+  --s-fg: #ebebe9;
+  --s-dim: #969694;
+  --s-rule: #292929;
+  --s-num: #8fcfb0;
+  --s-font: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    @include site-light;
+  }
+}
+
+:root[data-theme="light"] {
+  @include site-light;
+}
+
+html {
+  background: var(--s-bg);
+}
+
+@media print {
+  html {
+    background: #fff;
+  }
+}
+
 * {
   box-sizing: border-box;
 

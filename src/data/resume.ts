@@ -60,24 +60,21 @@ AI engineer with 3+ years building production LLM systems: agentic platforms wit
 - GSSOC'23 Project Administrator: led Informatician with 100+ contributors, reviewing 250+ PRs and merging ~180
 `;
 
-// Structured data for GUI
+// Structured data shared by the home page and the terminal
 export const profileData = {
-  name: 'Rohan Sharma',
-  title: 'AI Builder - II @ Utkrusht AI',
-  bio: 'Building the future, one line of code at a time. I specialize in agentic systems, voice AI, and RAG, plus scalable full-stack apps with Go & TypeScript.',
   contact: {
-    phone: '+91 8552866471',
     email: 'hello@rohan.sh',
-    website: 'https://rohan.sh',
     linkedin: 'https://linkedin.com/in/rohansx',
     github: 'https://github.com/rohansx',
     twitter: 'https://x.com/rohansxd',
+    chess: 'https://chess.com/member/rawhun',
+    cal: 'https://cal.com/rohansx',
   },
   experience: [
     {
       company: 'Utkrusht AI',
       url: 'https://utkrusht.ai',
-      role: 'AI Builder - II',
+      role: 'AI Builder II',
       period: 'Apr 2026 - Present',
       location: 'Remote',
       highlights: [
@@ -87,6 +84,18 @@ export const profileData = {
         'Driving the platform codebase toward agentic patterns, replacing hardcoded workflows with LLM-driven planning',
         'Live-traffic system replaying real requests from separate machines into running assessment tasks',
         'Ephemeral LLM API keys on LiteLLM with spend caps and 2-hour validity so candidates run RAG and agent tasks with zero key setup',
+      ],
+    },
+    {
+      company: 'CloakPipe',
+      url: 'https://cloakpipe.co',
+      role: 'Chief Figuring-Out Officer',
+      period: 'Mar 2026 - Present',
+      location: 'Remote',
+      highlights: [
+        'Open-source control plane for AI agents: a self-hosted gate that checks every tool call against rules you write',
+        'Risky calls wait for human approval, and every decision is written to a signed, hash-chained ledger',
+        'Selected for E-Summit at IIT Bombay, 2026',
       ],
     },
     {
@@ -123,55 +132,5 @@ export const profileData = {
       location: 'Remote',
       highlights: ['Led Informatician project, managing 100+ contributors'],
     },
-  ],
-  projects: [
-    // {
-    //   name: 'Convox',
-    //   url: 'https://convox.ai',
-    //   description: 'Open-source voice AI orchestration for India, production voice agents in 22+ languages with provider-agnostic pipelines and DPDP compliance',
-    //   tech: ['Python', 'React', 'Voice AI'],
-    // },
-    {
-      name: 'LiteTraffic',
-      url: 'https://litetraffic.com',
-      description: 'Stateful synthetic traffic that verifies business effects, not just HTTP responses: seeded k6 journeys, budgets, and evidence-backed verdicts',
-      tech: ['Python', 'k6', 'Testing'],
-    },
-    {
-      name: 'ClipXD',
-      url: 'https://clipxd.com',
-      description: 'Record once, agents read it: screen recorder emitting a human video and a queryable machine index in one pass',
-      tech: ['Local-first', 'Agents', 'Open-core'],
-    },
-    {
-      name: 'CloakPipe',
-      url: 'https://github.com/rohansx/cloakpipe',
-      description: 'Rust privacy proxy for LLM APIs, consistent pseudonymization across RAG pipelines at <5ms overhead',
-      tech: ['Rust', 'Security', 'AI'],
-    },
-    {
-      name: 'workz',
-      url: 'https://github.com/rohansx/workz',
-      description: 'Zoxide-like CLI for git worktrees that auto-symlinks deps, copies .env files, zero-config multi-branch workflows',
-      tech: ['Rust', 'CLI'],
-    },
-    {
-      name: 'Moltnet',
-      url: 'https://moltnet.ai',
-      description: 'Trust layer for the agent economy: identity and verification infrastructure for autonomous agents',
-      tech: ['Go', 'TypeScript', 'AI'],
-    },
-  ],
-  skills: {
-    languages: ['Go', 'Python', 'JavaScript', 'TypeScript'],
-    frameworks: ['React', 'Next.js', 'Node.js', 'Express'],
-    'ai & agents': ['Agentic Systems', 'Tool Use', 'MCP', 'RAG', 'LangChain', 'LlamaIndex', 'OpenAI', 'Voice Agents'],
-    databases: ['PostgreSQL', 'MongoDB', 'MySQL'],
-    tools: ['Docker', 'AWS', 'GCP', 'GraphQL', 'Git', 'Linux'],
-  },
-  achievements: [
-    { title: 'Top 10', event: 'Mumbai Hacks 2024 SaaS Track (Guinness World Records largest GenAI hackathon)', teams: '1500+' },
-    { title: 'Top 10', event: 'Disrupt\'23, IIT Guwahati E-Summit', teams: '900+' },
-    { title: 'Top 10', event: 'Startup Quest 2023', teams: '400+' },
   ],
 };

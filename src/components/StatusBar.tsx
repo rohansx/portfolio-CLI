@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import styles from './StatusBar.module.scss';
 import { useApp } from '../context/AppContext';
-import { incrementVisitorCount, getVisitorCount } from '../utils/portfolioApi';
+import { countVisitor } from '../utils/portfolioApi';
 
 interface StatusBarProps {
   mode?: 'cli' | 'gui';
@@ -10,9 +10,7 @@ interface StatusBarProps {
 
 const StatusBar: React.FC<StatusBarProps> = ({ mode = 'cli', onModeToggle }) => {
   const [time, setTime] = useState(new Date());
-  const [visitorCount, setVisitorCount] = useState<number>(
-    parseInt(localStorage.getItem('portfolio_visitors') || '0', 10)
-  );
+  const [visitorCount, setVisitorCount] = useState<number | null>(null);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
   const { settings } = useApp();
 
@@ -36,29 +34,8 @@ const StatusBar: React.FC<StatusBarProps> = ({ mode = 'cli', onModeToggle }) => 
     };
   }, []);
 
-  // Get visitor count from API
   useEffect(() => {
-    const fetchCount = async () => {
-      try {
-        // Increment if first visit in session
-        const count = await incrementVisitorCount();
-        setVisitorCount(count);
-      } catch (error) {
-        // Fallback
-        const cached = localStorage.getItem('portfolio_visitors');
-        setVisitorCount(cached ? parseInt(cached, 10) : 1337);
-      }
-    };
-    
-    fetchCount();
-    
-    // Refresh count every 60 seconds
-    const interval = setInterval(async () => {
-      const count = await getVisitorCount();
-      setVisitorCount(count);
-    }, 60000);
-    
-    return () => clearInterval(interval);
+    countVisitor().then(setVisitorCount);
   }, []);
 
   const formatTime = (date: Date) => {
@@ -97,10 +74,14 @@ const StatusBar: React.FC<StatusBarProps> = ({ mode = 'cli', onModeToggle }) => 
       </div>
       
       <div className={styles.right}>
-        <span className={styles.visitors}>
-          👀 {formatNumber(visitorCount)} visitors
-        </span>
-        <span className={styles.divider}>│</span>
+        {visitorCount !== null && visitorCount > 0 && (
+          <>
+            <span className={styles.visitors}>
+              👀 {formatNumber(visitorCount)} visitors this month
+            </span>
+            <span className={styles.divider}>│</span>
+          </>
+        )}
         <span className={styles.time}>
           {formatTime(time)}
         </span>

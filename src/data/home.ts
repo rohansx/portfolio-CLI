@@ -1,0 +1,242 @@
+// Content for the home page. Copy is written lowercase on purpose.
+
+export interface Link {
+  label: string;
+  href: string;
+}
+
+// Sets a phrase's underline; the key under the intro explains them.
+export type NoteKind = 'work' | 'curious';
+
+export const noteKinds: Record<NoteKind, string> = {
+  work: 'something i work on',
+  curious: 'something i got curious about',
+};
+
+export interface NoteContent {
+  kind: NoteKind;
+  title: string;
+  body: string;
+  link?: Link;
+}
+
+// The leadecho launch post on LinkedIn (1:28 video)
+export const LAUNCH_VIDEO_URL = 'https://lnkd.in/p/dVvuDsdt';
+export const LAUNCH_VIDEO_EMBED =
+  'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7538873358059249664?collapsed=1';
+
+// Star counts as of 2026-12-23; replaced by live numbers when GitHub answers.
+export const STAR_FALLBACK: Record<string, number> = {
+  workz: 96,
+  cloakpipe: 53,
+  ctxgraph: 42,
+  wardn: 39,
+  leadecho: 13,
+};
+
+// Cards behind the underlined phrases in the intro. Home fills in the live github counts.
+export const notes: Record<string, NoteContent> = {
+  utkrusht: {
+    kind: 'work',
+    title: 'hiring by doing the work.',
+    body: 'i build the assessments: candidates get a real environment and solve rag and agent tasks in it, with nothing to set up.',
+    link: { label: 'utkrusht.ai', href: 'https://utkrusht.ai' },
+  },
+  cloakpipe: {
+    kind: 'work',
+    title: 'a gate for ai agents.',
+    body: 'it checks every tool call against rules you write, holds the risky ones for a human, and signs every decision. open source, and you host it yourself.',
+    link: { label: 'cloakpipe.co', href: 'https://cloakpipe.co' },
+  },
+  myclone: {
+    kind: 'work',
+    title: 'one of the first three engineers.',
+    body: 'i joined in august 2024 and stayed until march 2026, helping build voice agents that handled 50,000+ conversations.',
+    link: { label: 'myclone.is', href: 'https://myclone.is' },
+  },
+  pause: {
+    kind: 'curious',
+    title: 'one pause, three jobs.',
+    body: 'speech recognition, the model’s reply and speech synthesis all have to fit in it. the median was about 800 ms.',
+  },
+  leadecho: {
+    kind: 'work',
+    title: 'find the people already asking.',
+    body: 'you give it your website, and it watches reddit, x, linkedin and hacker news for people describing the problem you solve.',
+    link: { label: 'leadecho.app', href: 'https://leadecho.app' },
+  },
+  buyers: {
+    kind: 'curious',
+    title: 'it’s reddit.',
+    body: 'of the roughly 700 real leads leadecho found in its first month, 603 came from there.',
+  },
+  github: {
+    kind: 'work',
+    title: 'most are experiments; a few stuck.',
+    body: '',
+    link: { label: 'github.com/rohansx', href: 'https://github.com/rohansx' },
+  },
+  physics: {
+    kind: 'curious',
+    title: 'currently: neutrinos.',
+    body: 'trillions of them pass through you every second and almost never touch anything, so detectors are built deep underground and filled with thousands of tonnes of water.',
+  },
+};
+
+export const GITHUB_REPOS_FALLBACK = 172;
+
+export interface Project {
+  id: string;
+  name: string;
+  kind: string;
+  repo?: string; // key into the star counts
+  pitch: string;
+  body: string;
+  links: Link[];
+  outcome?: string;
+  hasLaunchVideo?: boolean;
+}
+
+export const projects: Project[] = [
+  {
+    id: 'leadecho',
+    name: 'leadecho',
+    kind: 'go / self-hostable',
+    repo: 'leadecho',
+    pitch: 'find the people already asking for what you built.',
+    body: 'you give it your website. it watches reddit, x, linkedin and hacker news for people describing the problem you solve, and scores every post. it started when building the product turned out to be the easy part and finding the people who wanted it wasn’t.',
+    links: [
+      { label: 'leadecho.app', href: 'https://leadecho.app' },
+      { label: 'github', href: 'https://github.com/rohansx/leadecho' },
+    ],
+    outcome:
+      'built and launched solo in december 2026. on my own account it found its first leads in six minutes. in its first month it read 22,000 posts and found about 700 qualified leads. reddit turned out to be where buyers ask: 603 leads from 6,800 posts.',
+    hasLaunchVideo: true,
+  },
+  {
+    id: 'convox',
+    name: 'convox',
+    kind: 'python / voice',
+    pitch: 'a live interpreter inside a phone call.',
+    body: 'two people who don’t share a language talk on the same call. each one speaks and hears their own language, in near real time, across indian languages.',
+    links: [
+      { label: 'convox.ai', href: 'https://convox.ai' },
+      { label: 'github', href: 'https://github.com/rohansx/convox-twilio' },
+    ],
+    outcome:
+      'top 50 of 2,000+ submissions at bolna symphony 2026, which came with an invitation to the voice ai summit.',
+  },
+  {
+    id: 'cloakpipe',
+    name: 'cloakpipe',
+    kind: 'rust / open source',
+    repo: 'cloakpipe',
+    pitch: 'a gate between ai agents and the tools they call.',
+    body: 'an open-source control plane for ai agents. you host it yourself; it checks every tool call against rules you write, holds risky calls for a human to approve, and signs every decision.',
+    links: [
+      { label: 'cloakpipe.co', href: 'https://cloakpipe.co' },
+      { label: 'github', href: 'https://github.com/rohansx/cloakpipe' },
+    ],
+    outcome:
+      'selected for e-summit at iit bombay in 2026. it began as a proxy that masked sensitive data before it reached a model, then grew into the gate.',
+  },
+  {
+    id: 'workz',
+    name: 'workz',
+    kind: 'rust / cli',
+    repo: 'workz',
+    pitch: 'a git worktree that’s ready to work in, in under 2 seconds.',
+    body: 'it links node_modules, target and .venv, copies .env files and keeps ports and databases apart, so several coding agents can work on one repo at the same time. it started with a worktree that needed minutes of reinstalling every single time.',
+    links: [
+      { label: 'github', href: 'https://github.com/rohansx/workz' },
+      { label: 'why i built it', href: '/blogs/6/git-worktree-nightmare-made-me-build-workz' },
+    ],
+  },
+  {
+    id: 'wardn',
+    name: 'wardn',
+    kind: 'rust / security',
+    repo: 'wardn',
+    pitch: 'let agents use api keys without ever seeing them.',
+    body: 'the agent gets a placeholder token and the real key is added at the network layer. a leaked prompt or a bad plugin has nothing to steal.',
+    links: [
+      { label: 'github', href: 'https://github.com/rohansx/wardn' },
+      { label: 'how it works', href: '/blogs/13/ai-agent-api-keys-exposed-structural-fix-wardn' },
+    ],
+  },
+  {
+    id: 'ctxgraph',
+    name: 'ctxgraph',
+    kind: 'rust / local-first',
+    repo: 'ctxgraph',
+    pitch: 'memory for ai agents and the people working with them.',
+    body: 'a context graph that lives in one sqlite file on your machine, with no graph database to run.',
+    links: [
+      { label: 'ctxgraph.io', href: 'https://ctxgraph.io' },
+      { label: 'github', href: 'https://github.com/rohansx/ctxgraph' },
+      { label: 'sqlite as a graph database', href: '/blogs/12/sqlite-as-graph-database-recursive-ctes-semantic-search' },
+    ],
+  },
+];
+
+export const alsoBuilt: Link[] = [
+  { label: 'nullbox', href: 'https://github.com/rohansx/nullbox' },
+  { label: 'agidb', href: 'https://github.com/rohansx/agidb' },
+  { label: 'reflect', href: 'https://github.com/rohansx/reflect' },
+  { label: 'tabkeep', href: 'https://github.com/rohansx/tabkeep' },
+  { label: 'lobby', href: 'https://github.com/rohansx/lobby' },
+  { label: 'nvidia-litellm-router', href: 'https://github.com/rohansx/nvidia-litellm-router' },
+];
+
+export const wins = [
+  { event: 'bolna symphony', result: 'top 50 of 2,000+, with convox', year: '2026' },
+  { event: 'e-summit, iit bombay', result: 'selected, with cloakpipe', year: '2026' },
+  { event: 'mumbai hacks', result: 'top 10, saas professional track', year: '2024' },
+  { event: 'disrupt, iit guwahati', result: 'top 10 of 900+ teams', year: '2023' },
+  { event: 'startup quest', result: 'top 10 of 400+ teams', year: '2023' },
+];
+
+export interface Quote {
+  text: string; // verbatim
+  who: string;
+  context: string;
+  link: Link;
+}
+
+const LINKEDIN_RECS: Link = {
+  label: 'linkedin',
+  href: 'https://www.linkedin.com/in/rohansx/details/recommendations/',
+};
+
+export const quotes: Quote[] = [
+  {
+    text: 'Early days were pure experiment mode — we genuinely didn’t know what would work and what wouldn’t. Rohan absolutely thrived in that. He shipped at crazy speed, turning half-baked ideas into working prototypes almost overnight…',
+    who: 'vignesh ravichandran',
+    context: 'engineering manager at snowflake, managed me at myclone',
+    link: LINKEDIN_RECS,
+  },
+  {
+    text: 'What stands out most is his adaptability he is a quick learner who easily navigates new codebases and implements unfamiliar libraries with ease. Rohan brings a proactive, problem-solving mindset to his work, and he would be a highly reliable asset to any engineering team.',
+    who: 'rishikesh',
+    context: 'co-founder and cto at dubpro.ai, worked with me on a rag project',
+    link: LINKEDIN_RECS,
+  },
+  {
+    text: 'Rohan stayed updated with emerging technologies and actively participated in hackathons, bringing innovative ideas and executing them with solid technical depth.',
+    who: 'kshitija katare',
+    context: 'managed me at surfboard ventures',
+    link: LINKEDIN_RECS,
+  },
+  {
+    text: 'Amazing. It’s like magic. As I said, I am impressed with how you figured all of this out.',
+    who: 'viggy28',
+    context: 'reviewing my custom-domain pull request at myclone',
+    link: { label: 'the review', href: '/endorsement/1.png' },
+  },
+  {
+    text: 'Massive. Kudos @rohansx in helping us achieve the agentic GTM future',
+    who: 'viggy28',
+    context: 'approving a pull request at myclone',
+    link: { label: 'the review', href: '/endorsement/2.png' },
+  },
+];

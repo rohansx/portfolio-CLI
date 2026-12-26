@@ -49,6 +49,7 @@
     "build:vercel": "CI=false && react-scripts build",
     "lint": "prettier -w .",
     "test": "react-app-rewired test",
+    "test:api": "node --test tests/visits.test.js",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {

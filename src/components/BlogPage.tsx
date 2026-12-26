@@ -10,6 +10,24 @@ import {
 } from "../utils/portfolioApi";
 import { MDXProvider } from "@mdx-js/react";
 import Tweet from "./Tweet";
+import ColorScheme from "./ColorScheme";
+
+// Short, plain titles for the index. The post keeps its full title.
+const LIST_TITLES: Record<string, string> = {
+  "13": "agents shouldn't hold your api keys",
+  "12": "sqlite as a graph database",
+  "11": "your rag pipeline leaks private data",
+  "10": "agent tools create worktrees, then leave them broken",
+  "9": "engineering commitments die in slack",
+  "8": "leadecho v2: from keywords to intent",
+  "7": "why developers hate enterprise security tools",
+  "6": "the git worktree mess that made me build workz",
+  "5": "the science behind lucy and real cognitive enhancement",
+  "4": "vibe coding and the vulnerabilities it ships",
+};
+
+// Below this a view count says nothing, so it isn't shown.
+const MIN_VIEWS_SHOWN = 25;
 
 // MDX components to enhance the MDX rendering
 const mdxComponents = {
@@ -98,38 +116,26 @@ const BlogPage: React.FC<BlogPageProps> = ({ onClose }) => {
     return new Date(dateString).toLocaleDateString("en-US", options);
   };
 
-  const renderSocialLinks = () => {
-    return (
-      <div className={styles.blogFooter}>
-        <div className={styles.authorName}>
-          {selectedPost?.author || "Rohan Sharma"} © {new Date().getFullYear()}
-        </div>
-        <div className={styles.socialLinks}>
-          <a
-            href="https://github.com/rohansx"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <i className="fab fa-github"></i>
-          </a>
-          <a
-            href="https://x.com/rohansxd"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <i className="fab fa-twitter"></i>
-          </a>
-          <a
-            href="https://linkedin.com/in/rohansx"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <i className="fab fa-linkedin"></i>
-          </a>
-        </div>
-      </div>
-    );
-  };
+  const listTitle = (post: BlogPost) => LIST_TITLES[post.id] || post.title;
+
+  const monthYear = (dateString: string) =>
+    new Date(dateString).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "short",
+    });
+
+  const renderFooter = () => (
+    <div className={styles.blogFooter}>
+      <a href="https://github.com/rohansx" target="_blank" rel="noopener noreferrer">
+        github
+      </a>
+      <a href="https://x.com/rohansxd" target="_blank" rel="noopener noreferrer">
+        x
+      </a>
+      <a href="mailto:hello@rohan.sh">email</a>
+      <ColorScheme />
+    </div>
+  );
 
   if (loading) {
     return (
@@ -142,6 +148,13 @@ const BlogPage: React.FC<BlogPageProps> = ({ onClose }) => {
   }
 
   if (selectedPost) {
+    // the next older post, wrapping round to the newest
+    const position = sortedBlogPosts.findIndex((p) => p.id === selectedPost.id);
+    const nextPost =
+      sortedBlogPosts.length > 1
+        ? sortedBlogPosts[(position + 1) % sortedBlogPosts.length]
+        : null;
+
     return (
       <div className={styles.wrapperBlog}>
         <SEO
@@ -152,13 +165,14 @@ const BlogPage: React.FC<BlogPageProps> = ({ onClose }) => {
         />
         <div className={styles.blogContainer}>
           <div className={styles.blogHeader}>
-            <a href="#" onClick={handleBackClick}>
-              ← Index
+            <a href="/blogs" onClick={handleBackClick}>
+              ← blog
             </a>
             <h1 className={styles.blogTitle}>{selectedPost.title}</h1>
             <p className={styles.blogDate}>
-              {formatDate(selectedPost.date)} •{" "}
-              {viewCounts[selectedPost.id] || 0} views
+              {formatDate(selectedPost.date)}
+              {(viewCounts[selectedPost.id] || 0) >= MIN_VIEWS_SHOWN &&
+                ` / ${viewCounts[selectedPost.id]} views`}
             </p>
           </div>
 
@@ -172,7 +186,23 @@ const BlogPage: React.FC<BlogPageProps> = ({ onClose }) => {
             <MarkdownRenderer content={selectedPost.content} />
           )}
 
-          {renderSocialLinks()}
+          {nextPost && (
+            <p className={styles.blogNext}>
+              next:{" "}
+              <a
+                href={`/blogs/${nextPost.id}/${nextPost.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handlePostClick(nextPost);
+                  document.querySelector(`.${styles.wrapperBlog}`)?.scrollTo(0, 0);
+                }}
+              >
+                {listTitle(nextPost)}
+              </a>
+            </p>
+          )}
+
+          {renderFooter()}
         </div>
       </div>
     );
@@ -181,58 +211,49 @@ const BlogPage: React.FC<BlogPageProps> = ({ onClose }) => {
   return (
     <div className={styles.wrapperBlog}>
       <SEO
-        title="Blog | Portfolio"
-        description="Collection of articles and thoughts on programming and technology"
+        title="Blog | Rohan Sharma"
+        description="Write-ups of things Rohan Sharma built: agent infrastructure, voice AI and developer tools."
         image="https://avatars.githubusercontent.com/u/33249782?s=400&u=525a383fc9930aa547c76dfc0579ed44be306c86&v=4"
         url={window.location.href}
       />
       <div className={styles.blogContainer}>
         <div className={styles.blogHeader}>
           <a
-            href="#"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
               onClose();
             }}
           >
-            ← Index
+            ← rohan sharma
           </a>
-          <h1 className={styles.blogTitle}>Blog</h1>
+          <h1 className={styles.blogTitle}>blog</h1>
+          <p className={styles.blogDate}>
+            write-ups of things i built and what broke along the way.
+          </p>
         </div>
 
-        <table className={styles.blogPostsTable}>
-          <thead>
-            <tr className={styles.headerRow}>
-              <th>date</th>
-              <th>title</th>
-              <th style={{ textAlign: "right" }}>views</th>
-            </tr>
-          </thead>
-          <tbody>
-            {sortedBlogPosts.map((post) => (
-              <tr key={post.id}>
-                <td className={styles.dateColumn}>
-                  {formatDate(post.date).split(",")[0]}
-                </td>
-                <td className={styles.titleColumn}>
-                  <a
-                    href={`/blogs/${post.id}/${post.slug}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handlePostClick(post);
-                    }}
-                  >
-                    {post.title}
-                  </a>
-                </td>
-                <td className={styles.viewsColumn}>
-                  {viewCounts[post.id] || 0}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {renderSocialLinks()}
+        <ul className={styles.blogList}>
+          {sortedBlogPosts.map((post) => (
+            <li key={post.id}>
+              <a
+                href={`/blogs/${post.id}/${post.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handlePostClick(post);
+                }}
+              >
+                {listTitle(post)}
+              </a>
+              <span>
+                {(viewCounts[post.id] || 0) >= MIN_VIEWS_SHOWN &&
+                  `${viewCounts[post.id]} views / `}
+                {monthYear(post.date)}
+              </span>
+            </li>
+          ))}
+        </ul>
+        {renderFooter()}
       </div>
     </div>
   );

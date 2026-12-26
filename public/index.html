@@ -17,14 +17,8 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
       rel="stylesheet"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link
@@ -33,10 +27,10 @@
     />
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#2d2d2d" />
+    <meta name="theme-color" content="#131313" />
     <meta
       name="description"
-      content="CLI Portfolio: Explore Rohan's World of Code & Design."
+      content="Rohan Sharma builds voice AI, agent infrastructure and open-source developer tools. Maker of leadecho, cloakpipe and workz."
     />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
@@ -44,7 +38,14 @@
       src="https://kit.fontawesome.com/2abdcfcbfc.js"
       crossorigin="anonymous"
     ></script>
-    <title>rohansx | rohan.sh</title>
+    <title>Rohan Sharma</title>
+    <script>
+      // apply a saved light/dark choice before first paint
+      try {
+        var t = localStorage.getItem("site-theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <!-- Umami Analytics -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="e6beb926-fc3f-4e66-a993-0a39a3177283"></script>
     <!-- Add Twitter widget script -->

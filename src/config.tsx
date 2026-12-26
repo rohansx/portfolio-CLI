@@ -5,15 +5,13 @@ const github_username = "rohansx";
 // const discord_userid = ''
 const email = "hello@rohan.sh";
 
+// Repos fetched from GitHub: the terminal's project list and the home page's live star counts
 const projects = [
-  // "rohansx/doctalyzer",
-  // "rohansx/companion-ai",
-  // "rohansx/vercel-clone",
-  "rohansx/informatician",
-  "rohansx/WAVD",
-  // "rohansx/xmail",
-  "rohansx/paradox",
-  "rohansx/npx-rohan",
+  "rohansx/workz",
+  "rohansx/cloakpipe",
+  "rohansx/ctxgraph",
+  "rohansx/wardn",
+  "rohansx/leadecho",
 ];
 
 const links = [
@@ -26,7 +24,7 @@ const links = [
   {
     name: "Linkedin",
     icon: "fab fa-fw fa-linkedin",
-    link: "https://github.com/in/rohansx",
+    link: "https://linkedin.com/in/rohansx",
     description: "My profile on Linkedin",
   },
   {
@@ -57,25 +55,16 @@ const links = [
 
 const info = (
   <>
-    <p>Yo! I'm a full stack developer.</p>
+    <p>hi, i'm rohan. i build things to find out if they're worth building.</p>
     <p>
-      I've got intermediate experience with{" "}
-      <span className="highlighted">JavaScript</span> and{" "}
-      <span className="highlighted">Node.js</span>.
+      right now: <span className="highlighted">ai builder II</span> at utkrusht
+      ai, and chief figuring-out officer at{" "}
+      <span className="highlighted">cloakpipe</span>.
     </p>
     <p>
-      I've been doing{" "}
-      <span className="highlighted">full stack development</span> for a couple
-      of years now. Currently, I'm learning latest techstack such as{" "}
-      <span className="highlighted">Next.js</span> and{" "}
-      <span className="highlighted">PostgreSQL</span>
-    </p>
-    <p>
-      Aside from that, I have basic knowledge of{" "}
-      {/* <span className="highlighted">python</span>,{" "} */}
-      <span className="highlighted">java</span>,{" "}
-      <span className="highlighted">git</span> and{" "}
-      <span className="highlighted">shell scripting.</span>
+      mostly <span className="highlighted">voice ai</span>,{" "}
+      <span className="highlighted">agent infrastructure</span> and{" "}
+      <span className="highlighted">open-source developer tools</span>.
     </p>
   </>
 );

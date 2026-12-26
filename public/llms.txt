@@ -1,0 +1,25 @@
+# Rohan Sharma
+
+AI builder II at Utkrusht AI and chief figuring-out officer at CloakPipe. Builds voice AI, agent infrastructure and open-source developer tools.
+
+## Projects
+- leadecho (https://leadecho.app): self-hostable social intent monitoring. Finds people already asking for what you built on Reddit, X, LinkedIn and Hacker News.
+- convox (https://convox.ai): a live interpreter inside a phone call; each person speaks and hears their own language.
+- cloakpipe (https://cloakpipe.co): open-source control plane for AI agents. Checks every tool call against rules, holds risky calls for human approval, signs every decision.
+- workz (https://github.com/rohansx/workz): makes git worktrees ready to work in, for running several coding agents on one repo.
+- wardn (https://github.com/rohansx/wardn): credential isolation for AI agents; agents never see real API keys.
+- ctxgraph (https://ctxgraph.io): local-first context graph engine for AI agents and human teams.
+
+## Work
+- Utkrusht AI, AI Builder II, Apr 2026 to present
+- MyClone, founding full stack engineer, Aug 2024 to Mar 2026
+- Surfboard Ventures, associate software engineer, Sep 2023 to Jul 2024
+
+## Links
+- Resume: https://rohan.sh/resume
+- Blog: https://rohan.sh/blogs
+- GitHub: https://github.com/rohansx
+- X: https://x.com/rohansxd
+- LinkedIn: https://linkedin.com/in/rohansx
+- Email: hello@rohan.sh
+- Book a call: https://cal.com/rohansx

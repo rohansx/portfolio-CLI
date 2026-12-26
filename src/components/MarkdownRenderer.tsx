@@ -226,8 +226,9 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
   };
 
   const renderMarkdownToHTML = (markdown: string): string => {
-    // First, escape any HTML in the content
-    let processedContent = escapeHtml(markdown);
+    // The page header already shows the title, so drop a leading "# Title" line.
+    // Then escape any HTML in the content.
+    let processedContent = escapeHtml(markdown.replace(/^\s*# .*\n/, ""));
 
     // Handle HTML entities that might be in the markdown
     processedContent = processedContent
@@ -235,7 +236,9 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
       .replace(/&amp;quot;/g, '"')
       .replace(/&amp;lt;/g, "<")
       .replace(/&amp;gt;/g, ">")
-      .replace(/&amp;amp;/g, "&");
+      .replace(/&amp;amp;/g, "&")
+      // A "---" on its own between blank lines is a divider
+      .replace(/\n\n---(?=\n\n)/g, "\n\n<hr />");
 
     // Process image links with special syntax ![alt text](url)
     processedContent = processedContent.replace(

@@ -1,0 +1,561 @@
+// Home page: one 640px column, one typeface, lowercase. One accent, only on phrases you can open.
+$column: 640px;
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--s-bg);
+  color: var(--s-fg);
+  font-family: var(--s-font);
+  font-size: 16px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  text-transform: lowercase;
+  -webkit-font-smoothing: antialiased;
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--s-dim);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+
+    &:hover {
+      text-decoration-color: var(--s-num);
+    }
+  }
+
+  // links that leave the site
+  a[target='_blank']::after,
+  a[href^='mailto:']::after {
+    content: '\00a0↗\fe0e';
+    content: '\00a0↗\fe0e' / ''; // not read aloud
+    font-size: 0.85em;
+    opacity: 0.7;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--s-num);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  // undo the terminal theme's global strong colour
+  strong {
+    color: inherit;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0 0 14px;
+  }
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--s-bg);
+}
+
+.barInner,
+.column,
+.footerInner {
+  width: 100%;
+  max-width: $column + 48px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.barInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 14px;
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.name {
+  font-weight: 600;
+  padding: 16px 0;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  button {
+    color: var(--s-dim);
+
+    &:hover {
+      color: var(--s-fg);
+    }
+  }
+
+  a {
+    padding: 16px 0;
+    color: var(--s-dim);
+    border-bottom: 1px solid transparent;
+    white-space: nowrap;
+
+    &:hover {
+      color: var(--s-fg);
+    }
+
+    &[aria-current='page'] {
+      color: var(--s-fg);
+      border-bottom-color: var(--s-fg);
+    }
+  }
+}
+
+// Section list beside the column; only when there is room for it.
+.side {
+  display: none;
+  position: fixed;
+  top: 116px;
+  right: calc(50% + #{$column * 0.5} + 72px);
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
+  font-size: 14px;
+
+  a {
+    color: var(--s-dim);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--s-fg);
+    }
+  }
+
+  @media (min-width: 1040px) {
+    display: flex;
+  }
+}
+
+.column {
+  flex: 1;
+}
+
+// The 30-second view fits one screen: spare height goes around the text, a little more below it.
+.columnShort {
+  @extend .column;
+  display: flex;
+  flex-direction: column;
+
+  &::before {
+    content: '';
+    flex: 2;
+  }
+
+  &::after {
+    content: '';
+    flex: 3;
+  }
+
+  + .footer {
+    margin-top: 0;
+  }
+}
+
+.intro {
+  padding-top: 24px;
+  padding-bottom: 24px;
+  font-size: 17px;
+}
+
+.introLong {
+  padding-top: 64px;
+}
+
+// Intro paragraph: holds the note cards, and dims while one of them is open.
+.prose {
+  position: relative;
+  transition: color 0.15s;
+
+  &:has([aria-expanded='true']) {
+    color: color-mix(in srgb, var(--s-fg) 30%, var(--s-bg));
+
+    .note[aria-expanded='false'] {
+      color: inherit;
+      text-decoration-color: color-mix(in srgb, var(--s-num) 40%, var(--s-bg));
+    }
+  }
+}
+
+// Line style says what kind of thing a phrase is, so it never rests on colour alone.
+.work {
+  --line-style: solid;
+}
+
+.curious {
+  --line-style: dotted;
+}
+
+.note {
+  cursor: pointer;
+  text-decoration: underline;
+  color: color-mix(in srgb, var(--s-num) 55%, var(--s-fg));
+  text-decoration-color: var(--s-num);
+  text-decoration-style: var(--line-style);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+
+  &[aria-expanded='true'] {
+    color: var(--s-num);
+    background: color-mix(in srgb, var(--s-num) 12%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--s-num);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+// The padding bridges the gap, so the pointer can reach the card's link.
+.cardSlot {
+  position: absolute;
+  z-index: 1;
+  max-width: 100%;
+  padding: 8px 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--s-rule);
+  border-radius: 10px;
+  background: var(--s-raise);
+  color: var(--s-dim);
+  font-size: 14px;
+  line-height: 1.5;
+
+  strong,
+  a {
+    color: var(--s-fg);
+  }
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 24px !important;
+  font-size: 13px;
+  color: var(--s-dim);
+
+  span::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    margin-right: 8px;
+    vertical-align: middle;
+    border-top: 2px var(--line-style) var(--s-num);
+  }
+}
+
+.next {
+  margin-top: 28px !important;
+  color: var(--s-dim);
+
+  a {
+    color: var(--s-fg);
+  }
+}
+
+.section {
+  padding-top: 72px;
+  scroll-margin-top: 40px;
+
+  h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  > h2 + p:not(.lede) {
+    margin-top: 14px;
+  }
+}
+
+.lede {
+  color: var(--s-dim);
+  font-size: 14px;
+}
+
+.project {
+  padding-top: 28px;
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  p {
+    margin-bottom: 8px;
+    color: var(--s-dim);
+  }
+
+  .pitch {
+    color: var(--s-fg);
+  }
+}
+
+.projectHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+
+  span {
+    font-size: 13px;
+    color: var(--s-dim);
+    white-space: nowrap;
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: 14px;
+
+  a {
+    color: var(--s-fg);
+  }
+
+  span {
+    color: var(--s-dim);
+  }
+}
+
+.section > .links {
+  margin-top: 32px;
+}
+
+// "how it went" and the launch video: closed until asked for
+.more {
+  font-size: 14px;
+  margin-top: 6px;
+
+  summary {
+    display: inline-block;
+    cursor: pointer;
+    color: var(--s-dim);
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: ' +';
+    }
+
+    &:hover {
+      color: var(--s-fg);
+    }
+  }
+
+  &[open] summary::after {
+    content: ' −';
+  }
+
+  p {
+    margin: 8px 0 0;
+    padding-left: 14px;
+    border-left: 1px solid var(--s-rule);
+  }
+}
+
+.intro .more {
+  margin-top: 20px;
+}
+
+.video {
+  margin-top: 12px;
+  text-transform: none;
+
+  iframe {
+    display: block;
+    width: 100%;
+    max-width: 504px;
+    height: 560px;
+    border: 0;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+
+  > a {
+    text-transform: lowercase;
+    color: var(--s-dim);
+  }
+}
+
+.quote {
+  margin: 24px 0 0;
+  padding-left: 16px;
+  border-left: 1px solid var(--s-rule);
+
+  blockquote {
+    margin: 0;
+    text-transform: none;
+    font-size: 15px;
+  }
+
+  figcaption {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--s-dim);
+
+    strong {
+      color: var(--s-fg);
+    }
+  }
+}
+
+.intro .quote {
+  margin-top: 32px;
+}
+
+.rows {
+  margin-top: 20px;
+  border-top: 1px solid var(--s-rule);
+  font-size: 14px;
+}
+
+.row {
+  border-bottom: 1px solid var(--s-rule);
+
+  summary,
+  .rowLine {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    color: var(--s-dim);
+    list-style: none;
+
+    strong {
+      color: var(--s-fg);
+    }
+
+    span:last-child {
+      white-space: nowrap;
+    }
+  }
+
+  summary {
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover strong {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  > p {
+    margin: 0 0 8px;
+    color: var(--s-dim);
+    max-width: 56ch;
+
+    &:last-child {
+      margin-bottom: 16px;
+    }
+  }
+}
+
+.sayHi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+
+  span {
+    color: var(--s-dim);
+    font-size: 14px;
+  }
+}
+
+// The one filled button on the page
+.cta {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--s-fg);
+  color: var(--s-bg) !important;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none !important;
+}
+
+.footer {
+  margin-top: 96px;
+  border-top: 1px solid var(--s-rule);
+  font-size: 13px;
+  color: var(--s-dim);
+}
+
+.footerInner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-top: 20px;
+  padding-bottom: 28px;
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.footerMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+@media (max-width: 560px) {
+  .tabs {
+    gap: 14px;
+  }
+
+  .name {
+    display: none;
+  }
+
+  .barInner {
+    justify-content: flex-start;
+  }
+
+  .projectHead {
+    flex-direction: column;
+    gap: 0;
+  }
+}

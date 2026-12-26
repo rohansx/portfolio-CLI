@@ -8,7 +8,7 @@ import SEO from '../components/SEO';
 import BlogPage from '../components/BlogPage';
 import ResumePage from '../components/ResumePage';
 import ParticleBackground from '../components/ParticleBackground';
-import GuiPortfolio from '../components/GuiPortfolio';
+import Home from '../components/Home';
 import { KeyboardShortcutsModal, CommandPalette } from '../components/KeyboardShortcuts';
 import { resolveAlias } from '../utils/commandAliases';
 import { useDraggable } from '../hooks/useDraggable';
@@ -67,6 +67,8 @@ const App: React.FC = () => {
     const pathname = window.location.pathname;
     if (pathname === '/resume') {
       setShowResumePage(true);
+    } else if (pathname === '/terminal') {
+      setViewMode('terminal');
     } else if (pathname.startsWith('/blogs')) {
       setShowBlogPage(true);
     }
@@ -94,6 +96,13 @@ const App: React.FC = () => {
         if (isMinimized) setIsMinimized(false);
       }
 
+      // Backtick on the home page opens the terminal
+      const typing = (e.target as HTMLElement).closest?.('input, textarea');
+      if (e.key === '`' && viewMode === 'gui' && !showBlogPage && !showResumePage && !typing) {
+        e.preventDefault();
+        handleModeToggle();
+      }
+
       // F11 - Fullscreen
       if (e.key === 'F11') {
         e.preventDefault();
@@ -103,7 +112,7 @@ const App: React.FC = () => {
 
     window.addEventListener('keydown', handleGlobalKeyDown);
     return () => window.removeEventListener('keydown', handleGlobalKeyDown);
-  }, [showHelp, showPalette, isMinimized]);
+  }, [showHelp, showPalette, isMinimized, viewMode, showBlogPage, showResumePage]);
 
   const executeCommand = useCallback(
     (commandName: string): React.ReactNode => {
@@ -246,13 +255,15 @@ const App: React.FC = () => {
   };
 
   const handleModeToggle = () => {
-    setViewMode(prev => prev === 'terminal' ? 'gui' : 'terminal');
+    const next = viewMode === 'terminal' ? 'gui' : 'terminal';
+    setViewMode(next);
+    window.history.pushState({}, '', next === 'terminal' ? '/terminal' : '/');
   };
 
   // SEO metadata
-  const title = 'Rohan Sharma - Full Stack Developer';
+  const title = 'Rohan Sharma';
   const description =
-    "Rohan Sharma's portfolio. A full stack developer specializing in JavaScript and Node.js.";
+    'Rohan Sharma builds voice AI, agent infrastructure and open-source developer tools. Maker of leadecho, cloakpipe and workz.';
 
   const match = window.location.pathname.match(/\/blogs\/(\d+)\/([a-z0-9-]+)/);
   let blogTitle = title;
@@ -285,12 +296,12 @@ const App: React.FC = () => {
           image="https://avatars.githubusercontent.com/u/33249782?s=400&u=525a383fc9930aa547c76dfc0579ed44be306c86&v=4"
           url={window.location.href}
         />
-        <GuiPortfolio
-          onSwitchToTerminal={() => setViewMode('terminal')}
+        <Home
+          onSwitchToTerminal={handleModeToggle}
           onNavigateResume={handleResumeNavigate}
           onNavigateBlog={handleBlogNavigate}
-          userData={userData}
           projectData={projectData}
+          userData={userData}
         />
       </>
     );
