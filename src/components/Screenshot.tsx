@@ -9,25 +9,22 @@ interface ScreenshotProps {
 }
 
 const OPEN_DELAY = 100; // passing over a quote doesn't open it
-const CLOSE_DELAY = 200; // time to cross from the quote to the popup
-const EDGE = 16;
-const MIN_SIDE_WIDTH = 380; // narrower than this, the screenshots are hard to read
+const CLOSE_DELAY = 150; // time to cross from the quote to the popup
+const EDGE = 8;
 
-// In the empty space right of the quote, so it covers nothing. On narrower
-// screens: under the quote if there's room, else over it, else as low as fits.
+// On top of the quote, where it covers what was just read and not what comes next.
+// Under it if there's no room, else as low as fits.
 function place(popup: HTMLElement, quote: HTMLElement) {
-  const { top, bottom, left, right, width } = quote.getBoundingClientRect();
-  const side = document.documentElement.clientWidth - right - 2 * EDGE;
-  const beside = side >= MIN_SIDE_WIDTH;
-  popup.style.left = `${beside ? right + EDGE : left}px`;
-  popup.style.width = `${beside ? Math.min(side, width) : width}px`;
-
+  const { top, bottom, left, width } = quote.getBoundingClientRect();
+  popup.style.left = `${left}px`;
+  popup.style.width = `${width}px`;
   const height = popup.offsetHeight;
   const lowest = window.innerHeight - height - EDGE;
-  const over = top - height;
-  let y = bottom <= lowest || over < EDGE ? bottom : over;
-  if (beside) y = (top + bottom - height) / 2;
-  popup.style.top = `${Math.max(EDGE, Math.min(y, lowest))}px`;
+  const above = top - height - EDGE;
+  const y = above >= EDGE ? above : Math.min(bottom + EDGE, lowest);
+  popup.style.top = `${Math.max(EDGE, y)}px`;
+  // it grows out of the quote
+  popup.style.setProperty('--from', above >= EDGE ? '8px' : '-8px');
 }
 
 // A "+" link that shows the original in a popup. With a mouse, hovering the quote

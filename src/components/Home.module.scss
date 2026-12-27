@@ -411,7 +411,7 @@ $column: 640px;
   font-size: 13px;
 
   &[open] {
-    animation: shotIn 0.1s ease-out;
+    animation: shotIn 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   // opened by hovering: beside the quote, placed by the component
@@ -452,6 +452,7 @@ $column: 640px;
 @keyframes shotIn {
   from {
     opacity: 0;
+    transform: translateY(var(--from, 8px));
   }
 }
 
