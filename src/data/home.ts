@@ -204,7 +204,7 @@ export interface Quote {
 }
 
 const LINKEDIN_RECS: Link = {
-  label: 'recommendation',
+  label: 'see it on linkedin',
   href: 'https://www.linkedin.com/in/rohansx/details/recommendations/',
 };
 
@@ -216,6 +216,11 @@ export const quotes: Quote[] = [
     context: 'engineering manager at snowflake',
     highlight: 'snowflake',
     link: LINKEDIN_RECS,
+    screenshot: {
+      label: 'recommendation',
+      src: '/endorsement/vignesh.png',
+      caption: 'recommendation, march 2026',
+    },
   },
   {
     text: 'What stands out most is his adaptability he is a quick learner who easily navigates new codebases and implements unfamiliar libraries with ease. Rohan brings a proactive, problem-solving mindset to his work, and he would be a highly reliable asset to any engineering team.',
@@ -223,12 +228,23 @@ export const quotes: Quote[] = [
     profile: 'https://www.linkedin.com/in/rishikeshkumar/',
     context: 'co-founder and cto at dubpro.ai, worked with me on a rag project',
     link: LINKEDIN_RECS,
+    screenshot: {
+      label: 'recommendation',
+      src: '/endorsement/rishikesh.png',
+      caption: 'recommendation, march 2026',
+    },
   },
   {
     text: 'Rohan stayed updated with emerging technologies and actively participated in hackathons, bringing innovative ideas and executing them with solid technical depth.',
     who: 'kshitija katare',
+    profile: 'https://www.linkedin.com/in/kshitijakatare/',
     context: 'managed me at surfboard ventures',
     link: LINKEDIN_RECS,
+    screenshot: {
+      label: 'recommendation',
+      src: '/endorsement/kshitija.png',
+      caption: 'recommendation, february 2026',
+    },
   },
   {
     text: 'Amazing. It’s like magic. As I said, I am impressed with how you figured all of this out.',
