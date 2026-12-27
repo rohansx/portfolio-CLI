@@ -222,10 +222,10 @@ export const quotes: Quote[] = [
     },
   },
   {
-    text: 'What stands out most is his adaptability he is a quick learner who easily navigates new codebases and implements unfamiliar libraries with ease. Rohan brings a proactive, problem-solving mindset to his work, and he would be a highly reliable asset to any engineering team.',
+    text: 'Rohan brings a proactive, problem-solving mindset to his work, and he would be a highly reliable asset to any engineering team.',
     who: 'rishikesh',
     profile: 'https://www.linkedin.com/in/rishikeshkumar/',
-    context: 'co-founder and cto at dubpro.ai, worked with me on a rag project',
+    context: 'co-founder and cto at dubpro.ai, rag collaborator',
     link: LINKEDIN_RECS,
     screenshot: {
       label: 'view',
@@ -237,7 +237,7 @@ export const quotes: Quote[] = [
     text: 'Rohan stayed updated with emerging technologies and actively participated in hackathons, bringing innovative ideas and executing them with solid technical depth.',
     who: 'kshitija katare',
     profile: 'https://www.linkedin.com/in/kshitijakatare/',
-    context: 'managed me at surfboard ventures',
+    context: 'my manager at surfboard ventures',
     link: LINKEDIN_RECS,
     screenshot: {
       label: 'view',
