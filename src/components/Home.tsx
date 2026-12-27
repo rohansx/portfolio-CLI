@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import styles from './Home.module.scss';
 import ColorScheme from './ColorScheme';
 import LaunchVideo from './LaunchVideo';
@@ -29,6 +29,19 @@ type View = 'short' | 'long';
 
 const SECTIONS = ['built', 'work', 'kind words', 'wins', 'off the clock', 'say hi'];
 const sectionId = (name: string): string => name.replace(/ /g, '-');
+
+// The section being read: the last one whose heading is above a line across the
+// upper part of the screen. Near the end of the page the line slides to the bottom,
+// because the last sections are too short to ever reach the top.
+function sectionInView(): string | undefined {
+  const height = window.innerHeight;
+  const left = document.documentElement.scrollHeight - height - window.scrollY;
+  const line = Math.max(height * 0.35, height - left);
+  return SECTIONS.filter((name) => {
+    const section = document.getElementById(sectionId(name));
+    return section && section.getBoundingClientRect().top <= line;
+  }).pop();
+}
 
 const viewFromHash = (): View =>
   window.location.hash === '' || window.location.hash === '#short' ? 'short' : 'long';
@@ -92,6 +105,28 @@ function Home({
 }: HomeProps) {
   const [view, setView] = useState<View>(viewFromHash);
   const [visitors, setVisitors] = useState<number | null>(null);
+  const [section, setSection] = useState<string>();
+  const picked = useRef(false); // clicked in the side menu: keep it until the reader scrolls
+
+  useEffect(() => {
+    if (view !== 'long') return undefined;
+    const update = () => {
+      if (!picked.current) setSection(sectionInView());
+    };
+    const release = () => {
+      picked.current = false;
+    };
+    const inputs = ['wheel', 'touchmove', 'keydown', 'pointerdown'];
+    update();
+    inputs.forEach((type) => window.addEventListener(type, release, { passive: true }));
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      inputs.forEach((type) => window.removeEventListener(type, release));
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [view]);
 
   useEffect(() => {
     const onHashChange = () => setView(viewFromHash());
@@ -153,7 +188,15 @@ function Home({
       {view === 'long' && (
         <nav className={styles.side} aria-label="sections">
           {SECTIONS.map((name) => (
-            <a key={name} href={`#${sectionId(name)}`}>
+            <a
+              key={name}
+              href={`#${sectionId(name)}`}
+              aria-current={section === name ? 'location' : undefined}
+              onClick={() => {
+                picked.current = true;
+                setSection(name);
+              }}
+            >
               {name}
             </a>
           ))}

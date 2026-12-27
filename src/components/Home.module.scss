@@ -132,9 +132,15 @@ $column: 640px;
   a {
     color: var(--s-dim);
     text-decoration: none;
+    transition: color 0.15s;
 
     &:hover {
       color: var(--s-fg);
+    }
+
+    // the section being read
+    &[aria-current] {
+      color: var(--s-num);
     }
   }
 
