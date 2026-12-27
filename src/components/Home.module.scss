@@ -440,6 +440,13 @@ $column: 640px;
     margin: 0;
     padding: 12px 16px;
   }
+
+  // the way to the original
+  p a {
+    color: var(--s-num);
+    font-weight: 600;
+    text-decoration-color: currentColor;
+  }
 }
 
 @keyframes shotIn {
