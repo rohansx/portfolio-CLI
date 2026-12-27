@@ -209,7 +209,7 @@ const LINKEDIN_RECS: Link = {
 
 export const quotes: Quote[] = [
   {
-    text: 'Early days were pure experiment mode — we genuinely didn’t know what would work and what wouldn’t. Rohan absolutely thrived in that. He shipped at crazy speed, turning half-baked ideas into working prototypes almost overnight…',
+    text: 'He shipped at crazy speed, turning half-baked ideas into working prototypes almost overnight…',
     who: 'vignesh ravichandran',
     profile: 'https://www.linkedin.com/in/vigneshravichandran28/',
     context: 'engineering manager at snowflake',

@@ -74,9 +74,9 @@ function QuoteBlock({ text, who, profile, context, highlight, link, screenshot }
       <blockquote>{text}</blockquote>
       <figcaption>
         {profile?.startsWith('https://github.com/') && <GitHubMark />}
-        <strong>{profile ? <TextLink label={who} href={profile} /> : who}</strong> / {before}
+        <strong>{profile ? <TextLink label={who} href={profile} /> : who}</strong> · {before}
         {highlight && <strong>{highlight}</strong>}
-        {after} /{' '}
+        {after} ·{' '}
         {screenshot ? (
           <Screenshot
             label={screenshot.label}

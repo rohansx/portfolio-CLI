@@ -530,25 +530,19 @@ $column: 640px;
 }
 
 .quote {
-  position: relative;
   margin: 28px 0 0;
-  padding-left: 32px;
-
-  // the opening mark hangs in the margin
-  &::before {
-    content: '“';
-    position: absolute;
-    top: -2px;
-    left: 0;
-    font: 48px/1 Georgia, 'Times New Roman', serif;
-    color: var(--s-num);
-  }
+  padding-left: 20px;
+  border-left: 2px solid var(--s-num);
 
   blockquote {
     margin: 0;
     text-transform: none;
-    font-size: 15px;
-    color: color-mix(in srgb, var(--s-fg) 80%, var(--s-bg));
+    font: italic 18px/1.5 Georgia, 'Times New Roman', serif;
+    color: color-mix(in srgb, var(--s-fg) 90%, var(--s-bg));
+
+    &::before {
+      content: '“';
+    }
 
     &::after {
       content: '”';
@@ -556,11 +550,12 @@ $column: 640px;
   }
 
   figcaption {
-    margin-top: 8px;
+    margin-top: 10px;
     font-size: 13px;
     color: var(--s-dim);
 
     strong {
+      font-weight: 400;
       color: var(--s-fg);
     }
   }
