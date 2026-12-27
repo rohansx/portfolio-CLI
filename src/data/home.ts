@@ -165,14 +165,12 @@ export interface Question {
   link?: Link;
 }
 
-// The one i'm working on now, shown as a card above the others
-export const currentQuestion: Question = {
-  ask: 'can everyday annoyances turn into real science?',
-  body: 'why does your chai spill when you walk? someone could test that tonight with one cup, and someone else could check the answer tomorrow. i want to see what happens when thousands of people do.',
-  link: { label: 'play an experiment', href: 'https://lastdroplab.com' },
-};
-
 export const questions: Question[] = [
+  {
+    ask: 'can you design a toilet that never gives you poseidon’s kiss?',
+    body: 'that’s the cold splash back nobody talks about. at last drop lab i’ve dropped 900 balls into simulated bowls, and so far the wider ones splash less. no real toilets have been tested yet.',
+    link: { label: 'drop one yourself', href: 'https://lastdroplab.com/c/10/test#model' },
+  },
   {
     ask: 'what would we build if energy were almost free?',
     body: 'fresh water from the sea, food grown anywhere, carbon pulled back out of the air. so many impossible problems are really energy problems. i want to understand what still stands in the way, from fusion to storage, and whether ai agents could help run the experiments that get us there.',

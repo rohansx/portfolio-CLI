@@ -616,22 +616,6 @@ $column: 640px;
   }
 }
 
-// the question being worked on now
-.now {
-  margin-top: 20px;
-  padding: 18px 20px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--s-num) 14%, var(--s-bg));
-
-  h3 {
-    margin: 0 0 6px;
-  }
-
-  p {
-    margin: 0 0 10px;
-  }
-}
-
 .ask {
   border-bottom: 1px solid var(--s-rule);
 

@@ -12,7 +12,6 @@ import {
   projects,
   alsoBuilt,
   wins,
-  currentQuestion,
   questions,
   quotes,
   Quote,
@@ -139,11 +138,16 @@ function Home({
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  // Switching views starts at the top; a section link scrolls to its section.
+  // Switching views starts at the top; a section link goes to its section. Instantly:
+  // a smooth scroll gets cut off when the page is still loading.
   useEffect(() => {
     const target = document.getElementById(window.location.hash.slice(1));
-    if (target) target.scrollIntoView();
-    else window.scrollTo(0, 0);
+    const behavior = 'instant' as ScrollBehavior; // missing from this TypeScript's types
+    if (target) {
+      target.scrollIntoView({ behavior });
+      picked.current = true; // same as clicking it in the side menu
+      setSection(SECTIONS.find((name) => sectionId(name) === target.id));
+    } else window.scrollTo({ top: 0, behavior });
   }, [view]);
 
   useEffect(() => {
@@ -344,11 +348,6 @@ function Home({
             <section id="figuring-out" className={styles.section}>
               <h2>things i’m still figuring out</h2>
               <p className={styles.lede}>questions i can’t stop poking at.</p>
-              <div className={styles.now}>
-                <h3>{currentQuestion.ask}</h3>
-                <p>{currentQuestion.body}</p>
-                {currentQuestion.link && <TextLink {...currentQuestion.link} />}
-              </div>
               {questions.map(({ ask, body, link }, i) => (
                 <details key={ask} className={styles.ask} open={i === 0}>
                   <summary>{ask}</summary>
