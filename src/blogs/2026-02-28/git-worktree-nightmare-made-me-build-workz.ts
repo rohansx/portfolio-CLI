@@ -1,129 +1,70 @@
 import { BlogPost } from "../../typings";
 
 const post: BlogPost = {
-  id: "6",
-  title: "The Git Worktree Nightmare That Made Me Build workz",
-  date: "2026-02-28",
-  slug: "git-worktree-nightmare-made-me-build-workz",
-  summary:
-    "How running multiple AI agents exposed git worktree pain — and why I built workz to fix it.",
+  id: '6',
+  slug: 'git-worktree-nightmare-made-me-build-workz',
+  date: '2026-02-28',
+  updated: '2026-12-27',
+  title: 'three coding agents, one database and a lot of reinstalling',
+  summary: 'what i still had to separate after git gave me a new folder.',
+  note: 'rewritten in december 2026, with new measurements. it now includes the useful parts of a second post about agent tools and worktrees.',
+  next: { id: '13', why: 'the next thing i didn’t want to share with an agent' },
+  author: 'Rohan Sharma',
   content: `
-# The Git Worktree Nightmare That Made Me Build workz
+i like running three or four coding agents at once. one builds a feature, one fixes a bug, one reviews my work.
 
-Hey, I'm Rohan.
+they can’t all edit the same folder, so git has a feature for this. a worktree gives each branch its own folder. i made one, opened it, and nothing worked. my \`.env\` file was gone. so was \`node_modules\`. i copied, installed and waited. then i did it again for the next agent.
 
-For the last few months I've been going a bit crazy with AI coding agents — Claude, Cursor, all of them. I love running 3–4 agents at the same time so one can build a feature while another fixes bugs and the third reviews my PR. Sounds amazing, right?
+and if two of them start the app, they both want port 3000.
 
-But every single time I tried to use git worktrees (the official way to have multiple branches open in separate folders), I hit the same wall:
+## what git separates
 
-I create a new worktree → boom, all my \`.env\` files are missing.
+git gave me separate files. i had assumed that meant separate everything.
 
-I copy them manually.
+{figure:branches|two agents, two branches, one laptop. underlined means trouble.|two branches running at once. git separates only the files. both still want port 3000 and the shop_dev database, and both are missing .env and node_modules. separated, each gets its own port and database, a copied .env and shared node_modules.}
 
-Then I wait 8–12 minutes while \`npm install\` or \`cargo build\` or \`uv sync\` downloads the same 2 GB of \`node_modules\` / \`target\` / \`.venv\` again.
+those are the problems git can’t see. a missing file is annoying, but at least it’s loud. a shared database is quiet. one agent changes a table, and another agent’s tests start failing for no reason it can find.
 
-**I was wasting 15–20 minutes every time I switched branches. And I was doing this 5–6 times a day.**
+## share some, separate the rest
 
-I started googling "git worktree node_modules symlink" and found… a bunch of random bash scripts, VS Code extensions, and half-baked tools. None of them felt simple. None of them just worked out of the box.
+so i wrote [workz](https://github.com/rohansx/workz). after git makes the folder, it decides what to share and what to split:
 
-So I did what any frustrated dev would do.
+- **share** what’s big and the same: \`node_modules\`, build folders.
+- **copy** what’s small and private: \`.env\` files.
+- **split** what clashes: ports, database names, docker projects.
 
-**I built workz.**
+## does it save time?
 
-## What is workz? (in plain English)
+i used one small vite app with 246 packages, and timed it from “make the folder” to “the page loads”. three runs each, middle value.
 
-workz is basically **Zoxide but for git worktrees**.
+| | by hand | with workz |
+|---|---|---|
+| folder exists | 6 ms | not timed on its own |
+| ready to start | 1,290 ms | 12 ms |
+| first page loads | 1,799 ms | 505 ms |
 
-You know how you type \`z\` and magically jump to your most-used folders?
+this was the kind case. the packages were already downloaded, and the app is tiny. by hand means copying \`.env\` and running \`npm ci\`. [here’s a script](/bench/worktree.sh) that does the same on your own app.
 
-Now you type \`w\` and magically jump between your worktrees.
+so it saves about a second here, which isn’t much of a story. the wait grows with the project. on the big ones that made me build this, i remember waiting 8 to 12 minutes, but i didn’t time those properly, so treat that as a memory and not a measurement.
 
-But the real magic is what happens when you **create** a new worktree.
+the first row is why i’m careful with speed claims. git makes a folder in 6 milliseconds. a folder isn’t a working app.
 
-workz automatically:
+## when sharing is a bad idea
 
-- Creates the worktree in a safe sibling folder (like \`my-project--new-feature\`)
-- Symlinks all the heavy stuff (\`node_modules\`, \`target\`, \`.venv\`, caches, \`dist\`, etc.) so you don't waste space or time
-- Copies your \`.env*\` files, \`.npmrc\`, secrets, docker overrides — everything you actually need
-- Detects what kind of project you have (Node, Rust, Python, Go…) and only does the smart thing
+sharing \`node_modules\` works while both branches want the same packages. i tested what happens when they don’t, by adding a package in one branch.
 
-**Zero config for 95% of projects.** If you have something weird, you can add a tiny \`.workz.toml\` file — but most people never need it.
+npm swapped the shared folder for a real one and installed all 248 packages there. my main folder was untouched, which is what i’d hope for. but the time i’d saved was gone.
 
-## How it feels in real life (30-second workflow)
+some tools also don’t like a shared folder at all. if yours complains, workz can make a separate copy instead. on some disks that copy is almost free.
 
-\`\`\`bash
-# Create a new worktree for a feature
-ws feature/login --ai
+## what it doesn’t solve
 
-# workz does everything in the background and then prints:
-cd /Users/rohan/projects/my-app--feature-login
+workz can give two agents different databases. it can’t stop them from having different ideas. if both rewrite the same function, you still find out when you merge.
 
-# Now just press Enter (or I added a one-line alias)
-w
-\`\`\`
+it can tell you which files were changed in more than one place. deciding who was right is still your job, and i don’t have a good answer for that yet.
 
-That's it. You're inside the new worktree, your \`.env\` is there, your \`node_modules\` is shared, and if you used \`--ai\` it even opens Claude/Cursor for you.
-
-When you're done:
-
-\`\`\`bash
-workz done
-\`\`\`
-
-It cleans everything up nicely.
-
-## Why I think this actually matters in 2026
-
-Everyone is running multiple AI agents now.
-
-The old way (one big repo folder) doesn't work anymore — the agents start fighting over the same files.
-
-Git worktrees are the perfect solution… but only if the setup doesn't suck.
-
-I looked at all the existing tools (Worktrunk, gwq, branchlet, etc.). They're all good at one or two things, but none solved the whole nightmare in one clean, fast, beautiful package.
-
-So I made workz the tool I wished existed.
-
-## Super quick install (takes 10 seconds)
-
-\`\`\`bash
-# Option 1 – Homebrew (recommended)
-brew tap rohansx/tap && brew install workz
-
-# Option 2 – Cargo
-cargo install workz
-\`\`\`
-
-Then add this one line to your \`~/.zshrc\` (or bashrc):
-
-\`\`\`bash
-w() { output=$(workz switch "$@"); [[ $output == cd* ]] && eval "$output"; }
-\`\`\`
-
-Reload your shell and you're good to go.
-
-Repo + full demo GIF:
-
-[https://github.com/rohansx/workz](https://github.com/rohansx/workz)
-
-## What's next?
-
-I'm already planning:
-
-- Full Windows support (junctions are already working, just polishing)
-- Docker/podman auto-start
-- Even smarter AI hooks
-- And whatever you guys ask for!
-
-If you're tired of the same \`.env\` + \`node_modules\` dance every day, please give workz a try.
-
-Star it if you like it, open an issue if something feels off, or send a PR — I read every single one.
-
-Would love to hear your own worktree horror stories in the comments. What's the most annoying part for you right now?
-
-**Let's make git worktrees actually fun again.**
-  `,
-  author: "Rohan Sharma",
+the code is [on github](https://github.com/rohansx/workz).
+`,
 };
 
 export default post;

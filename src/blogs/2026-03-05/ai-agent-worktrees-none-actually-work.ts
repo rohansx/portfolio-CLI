@@ -8,6 +8,9 @@ const post: BlogPost = {
   slug: "ai-agent-worktrees-none-actually-work",
   summary:
     "Conductor, Claude Squad, Agent Deck — they all spin up git worktrees for parallel AI agents. They all leave you with an empty shell. I built the missing environment layer.",
+  older: true,
+  next: { id: '6', why: 'the shorter version, with measurements' },
+  note: 'the useful parts of this moved into “three coding agents, one database and a lot of reinstalling” in december 2026. the comparisons with other tools are from march and may be out of date.',
   content: `
 # Every AI Agent Tool Creates Git Worktrees. None of Them Make Worktrees Actually Work.
 

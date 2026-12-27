@@ -1,11 +1,6 @@
-import { Component, ReactNode, Suspense } from "react";
-import { Tweet as TweetEmbed, TweetSkeleton } from "react-tweet";
-import styles from "../App/App.module.scss";
-
-interface TweetProps {
-  id: string;
-  caption?: string;
-}
+import React, { Component, ReactNode } from 'react';
+import { Tweet as TweetEmbed } from 'react-tweet';
+import styles from './Blog.module.scss';
 
 // react-tweet throws on tweets whose data it doesn't recognise. Without this,
 // one such tweet blanks the whole page.
@@ -24,54 +19,28 @@ class TweetBoundary extends Component<
   }
 }
 
-/**
- * Extracts tweet ID from a URL if needed
- */
-function extractTweetId(idOrUrl: string): string {
-  // Check if the id is actually a URL
-  const twitterUrlMatch = idOrUrl.match(
-    /https?:\/\/(x\.com|twitter\.com)\/[^\/]+\/status\/(\d+)/
-  );
-
-  if (twitterUrlMatch && twitterUrlMatch[2]) {
-    return twitterUrlMatch[2];
-  }
-
-  return idOrUrl;
+interface TweetProps {
+  id: string;
+  url: string;
+  handle: string;
 }
 
-const Tweet: React.FC<TweetProps> = ({ id, caption }) => {
-  // Extract ID from URL if needed
-  const tweetId = extractTweetId(id);
-
+/** A post from x. While it loads, or if x won't share it, there's a plain link. */
+function Tweet({ id, url, handle }: TweetProps) {
+  const link = (
+    <p>
+      <a href={url} target="_blank" rel="noopener noreferrer">
+        see @{handle}’s post on x
+      </a>
+    </p>
+  );
   return (
-    <div className={styles.tweetEmbed}>
-      <TweetBoundary
-        fallback={
-          <p>
-            <a
-              href={`https://x.com/i/status/${tweetId}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              view this post on x ↗
-            </a>
-          </p>
-        }
-      >
-        <Suspense
-          fallback={
-            <div className={styles.tweetSkeleton}>
-              <TweetSkeleton />
-            </div>
-          }
-        >
-          <TweetEmbed id={tweetId} />
-        </Suspense>
+    <div className={styles.tweet}>
+      <TweetBoundary fallback={link}>
+        <TweetEmbed id={id} fallback={link} components={{ TweetNotFound: () => link }} />
       </TweetBoundary>
-      {caption && <div className={styles.tweetCaption}>{caption}</div>}
     </div>
   );
-};
+}
 
 export default Tweet;

@@ -1,6 +1,12 @@
 import React, { useEffect, useRef } from "react";
 import styles from "../App/App.module.scss";
 
+declare global {
+  interface Window {
+    twttr?: any;
+  }
+}
+
 interface TwitterEmbedProps {
   tweetId: string;
   theme?: "dark" | "light";

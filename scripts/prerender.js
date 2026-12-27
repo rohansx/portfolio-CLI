@@ -14,6 +14,7 @@ require.extensions['.ts'] = (module, file) =>
 
 const { SITE, pages, postTitle } = require('../src/data/seo.ts');
 const { getAllBlogPosts } = require('../src/utils/blogUtils.ts');
+const { parsePost } = require('../src/utils/markdown.ts');
 
 const BUILD = path.resolve(process.argv[2] || 'build');
 
@@ -53,16 +54,13 @@ const head = ({ url, title, description, type = 'website', schema, date, noindex
   ].join('');
 };
 
-// ponytail: headings and paragraphs only, for readers that don't run scripts.
-// The page itself uses MarkdownRenderer.
+// The text for readers that don't run scripts. Drawings become their description.
 const plain = markdown =>
-  markdown
-    .replace(/^\s*# .*\n/, '')
-    .split(/\n\n+/)
-    .filter(block => block.trim())
+  parsePost(markdown)
     .map(block => {
-      const h = block.trim().match(/^(#{2,4}) (.*)$/);
-      return h ? `<h${h[1].length}>${esc(h[2])}</h${h[1].length}>` : `<p>${esc(block.trim())}</p>`;
+      if (block.type === 'html') return block.html;
+      if (block.type === 'figure') return `<p><em>${esc(block.caption)} ${esc(block.description)}</em></p>`;
+      return `<p><a href="${block.url}">@${block.handle} on x</a></p>`;
     })
     .join('');
 
@@ -83,17 +81,17 @@ function write(file, contents) {
 
 async function main() {
   const template = fs.readFileSync(path.join(BUILD, 'index.html'), 'utf8');
-  const posts = [...(await getAllBlogPosts())].sort((a, b) => b.date.localeCompare(a.date));
+  const posts = await getAllBlogPosts();
   const postPath = post => `/blogs/${post.id}/${post.slug}`;
 
-  const list = `<ul>${posts.map(p => `<li><a href="${postPath(p)}">${esc(p.title)}</a></li>`).join('')}</ul>`;
-  const nav = '<p><a href="/">Rohan Sharma</a> <a href="/blogs">Blog</a> <a href="/resume">Resume</a></p>';
+  const list = `<ul>${posts.map(p => `<li><a href="${postPath(p)}">${esc(p.title)}</a>: ${esc(p.summary)}</li>`).join('')}</ul>`;
+  const nav = '<p><a href="/">Rohan Sharma</a> <a href="/blogs">Writing</a> <a href="/resume">Resume</a></p>';
   const about = fs.readFileSync('public/llms.txt', 'utf8');
   const page = (url, text, schema) =>
     render(template, { url: SITE + url, ...pages[url], schema }, nav + text);
 
   write('index.html', page('/', `<h1>Rohan Sharma</h1>${plain(about)}`, person));
-  write('blogs/index.html', page('/blogs', `<h1>Blog</h1>${list}`));
+  write('blogs/index.html', page('/blogs', `<h1>Writing</h1>${list}`));
   write('resume/index.html', page('/resume', `<h1>Resume</h1><p>${esc(pages['/resume'].description)}</p>`));
 
   posts.forEach(post => {
@@ -103,6 +101,7 @@ async function main() {
       headline: post.title,
       description: post.summary,
       datePublished: post.date,
+      dateModified: post.updated || post.date,
       url,
       mainEntityOfPage: url,
       image: `${SITE}/og.png`,
@@ -116,12 +115,12 @@ async function main() {
       date: post.date,
       schema,
     };
-    write(`${postPath(post)}/index.html`, render(template, meta, `${nav}<h1>${esc(post.title)}</h1>${plain(post.content)}`));
+    write(`${postPath(post)}/index.html`, render(template, meta, `${nav}<h1>${esc(post.title)}</h1>${post.note ? `<p>${esc(post.note)}</p>` : ''}${plain(post.content)}`));
   });
 
   write('terminal/index.html', render(template, { url: SITE, ...pages['/'], noindex: true }, nav));
 
-  const urls = [...Object.keys(pages).map(loc => ({ loc })), ...posts.map(p => ({ loc: postPath(p), date: p.date }))];
+  const urls = [...Object.keys(pages).map(loc => ({ loc })), ...posts.map(p => ({ loc: postPath(p), date: p.updated || p.date }))];
   write(
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
@@ -131,7 +130,9 @@ async function main() {
   process.stdout.write(`prerendered ${urls.length} pages\n`);
 }
 
-main().catch(error => {
-  console.error(error);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch(error => {
+    console.error(error);
+    process.exit(1);
+  });
+}

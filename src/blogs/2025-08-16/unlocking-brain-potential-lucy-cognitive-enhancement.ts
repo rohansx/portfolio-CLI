@@ -7,6 +7,8 @@ const unlockingBrainPotentialLucyCognitiveEnhancement: BlogPost = {
   author: "Rohan Sharma",
   summary: "The 2014 film Lucy popularized the myth that humans only use 10% of their brain. Modern neuroscience reveals we use virtually 100% of our brain, but the real story of cognitive enhancement lies in neuroplasticity and evidence-based interventions like exercise, nutrition, sleep optimization, and validated brain training.",
   slug: "unlocking-brain-potential-lucy-cognitive-enhancement",
+  older: true,
+  note: 'from august 2025. this is a summary of things i read, not health advice. i’m not a doctor.',
   content: `# Unlocking real brain potential: the science behind Lucy and evidence-based cognitive enhancement
 
 The 2014 film "Lucy" captivated audiences with its premise that humans only use 10% of their brain, and that unlocking the remaining 90% would grant superhuman abilities. While the movie was a commercial success, grossing **$463 million worldwide**, its central concept is fundamentally wrong. Modern neuroscience has thoroughly debunked this persistent myth, revealing that we actually use **virtually 100% of our brain** even during simple tasks.

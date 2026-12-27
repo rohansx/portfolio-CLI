@@ -9,9 +9,9 @@ export const pages = {
       'Rohan Sharma builds voice AI, agent infrastructure and open-source developer tools. Maker of LeadEcho, CloakPipe and workz.',
   },
   '/blogs': {
-    title: 'Blog | Rohan Sharma',
+    title: 'Writing | Rohan Sharma',
     description:
-      'Write-ups of things Rohan Sharma built: agent infrastructure, voice AI and developer tools, and what broke along the way.',
+      'Notes by Rohan Sharma from building software, getting things wrong and following a question a little further than planned.',
   },
   '/resume': {
     title: 'Resume | Rohan Sharma',

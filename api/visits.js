@@ -6,7 +6,7 @@
 const { createHmac } = require('crypto');
 
 // Must match the ids of the posts in src/blogs
-const POST_IDS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13'];
+const POST_IDS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14'];
 const BOTS = /bot|crawl|spider|preview|headless|lighthouse|curl|wget|python/i;
 const DAY_SECONDS = 86400;
 

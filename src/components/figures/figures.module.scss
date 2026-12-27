@@ -1,0 +1,271 @@
+// Drawings inside posts. One accent, everything else grey, so they work in both themes.
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  button {
+    padding: 5px 12px;
+    border: 1px solid var(--s-rule);
+    border-radius: 999px;
+    background: none;
+    color: var(--s-dim);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--s-fg);
+      border-color: var(--s-dim);
+    }
+
+    &[aria-pressed='true'] {
+      color: var(--s-num);
+      border-color: var(--s-num);
+    }
+  }
+}
+
+.result {
+  margin: 14px 0 0;
+  color: var(--s-dim);
+
+  strong {
+    color: var(--s-fg);
+    font-weight: 500;
+  }
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    padding: 7px 0;
+    margin: 0;
+    color: var(--s-dim);
+  }
+
+  strong {
+    flex: 0 0 92px;
+    font-size: 22px;
+    line-height: 1.3;
+    text-align: right;
+    color: var(--s-fg);
+  }
+
+  [data-unknown] strong {
+    color: var(--s-num);
+  }
+}
+
+.bars {
+  margin: 0;
+
+  div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+  }
+
+  dt {
+    flex: 0 0 52px;
+  }
+
+  dd {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+  }
+
+  i {
+    flex: 0 1 auto;
+    min-width: 3px;
+    max-width: 60%;
+    height: 14px;
+    border-radius: 0 4px 4px 0;
+    background: var(--s-num);
+  }
+
+  span {
+    white-space: nowrap;
+  }
+
+  small {
+    color: var(--s-dim);
+    font-size: 13px;
+  }
+}
+
+.graph {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  margin: 18px auto 0;
+
+  // the thick outline is a gap in the line behind the words
+  text {
+    fill: var(--s-dim);
+    font-size: 14px;
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: var(--s-raise);
+    stroke-width: 6px;
+  }
+
+  rect + text {
+    stroke: none;
+  }
+
+  line {
+    stroke: var(--s-dim);
+    stroke-dasharray: 3 4;
+    stroke-width: 1.5;
+  }
+
+  rect {
+    fill: var(--s-bg);
+    stroke: var(--s-dim);
+    stroke-width: 1.5;
+  }
+
+  [data-found='true'] {
+    line,
+    rect {
+      stroke: var(--s-num);
+      stroke-dasharray: none;
+    }
+
+    rect + text {
+      fill: var(--s-fg);
+    }
+  }
+}
+
+.sides {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: 15px;
+
+  th,
+  td {
+    padding: 8px 12px 8px 0;
+    text-align: left;
+    font-weight: 400;
+    border-bottom: 1px solid var(--s-rule);
+  }
+
+  tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  tbody th,
+  thead th {
+    color: var(--s-dim);
+  }
+
+  // a clash is said in words too: same value twice, or "missing"
+  [data-clash='true'] td {
+    text-decoration: underline wavy var(--s-dim) 1px;
+    text-underline-offset: 4px;
+  }
+}
+
+.pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+
+  p {
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 6px;
+    background: var(--s-bg);
+  }
+
+  small {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--s-dim);
+  }
+
+  mark {
+    background: none;
+    color: var(--s-num);
+    font-weight: 500;
+  }
+}
+
+.quiz {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--s-rule);
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+  }
+
+  code,
+  q {
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  // room for the answer, so nothing jumps
+  li p {
+    min-height: 24px;
+    margin: 8px 0 0;
+    color: var(--s-dim);
+  }
+
+  strong {
+    color: var(--s-fg);
+    font-weight: 500;
+  }
+}
+
+.views {
+  margin: 14px 0 0;
+
+  div {
+    padding: 8px 0;
+  }
+
+  dt {
+    color: var(--s-dim);
+    font-size: 14px;
+  }
+
+  dd {
+    margin: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+}

@@ -726,6 +726,10 @@ $column: 640px;
     padding-right: 20px;
   }
 
+  .barInner {
+    gap: 0; // the name is hidden
+  }
+
   // the tabs take the whole row, with the theme button at the far end
   .tabs {
     flex: 1;

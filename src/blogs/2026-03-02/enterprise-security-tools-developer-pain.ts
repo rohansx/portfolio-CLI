@@ -8,6 +8,9 @@ const post: BlogPost = {
   slug: "enterprise-security-tools-developer-pain",
   summary:
     "Talisman, Semgrep, Snyk — enterprise security tools that are supposed to shift security left. In practice, they shift developer sanity left. Here's a deep dive into why they fail and what a better approach looks like.",
+  older: true,
+  updated: '2026-12-27',
+  note: 'from march 2026. i took these percentages from other people’s reports and haven’t checked how each one was measured.',
   content: `
 # Why Developers Hate Enterprise Security Tools (And What We Can Do About It)
 
@@ -15,7 +18,7 @@ Hey, I'm Rohan.
 
 If you've ever worked at a company that mandates Talisman, Semgrep, or Snyk before every commit, PR, or deploy — you already know the pain. These tools are supposed to "shift security left." In practice, they shift your sanity left.
 
-I've spent the last year building [VibeGuard](https://vibeguard.io) because I got tired of fighting my own security tools instead of actually writing secure code. But before I talk about what I'm building, let me lay out the problem — because the numbers are genuinely insane.
+I've spent the last year building [VibeGuard](https://github.com/rohansx/vibeguard) because I got tired of fighting my own security tools instead of actually writing secure code. But before I talk about what I'm building, let me lay out the problem — because the numbers are genuinely insane.
 
 ## The Numbers Don't Lie
 
@@ -124,7 +127,7 @@ It's security theater. Everyone goes through the motions. Nobody is actually mor
 
 ## What Real Developer-First Security Looks Like
 
-When I started building [VibeGuard](https://vibeguard.io), I had one core insight:
+When I started building [VibeGuard](https://github.com/rohansx/vibeguard), I had one core insight:
 
 **Don't scan-then-block. Inform the agent BEFORE code is written.**
 
@@ -188,11 +191,11 @@ But all of them were built for a pre-AI world where a human writes code, pushes 
 
 We're in a weird moment where companies spend millions on security tools that their developers actively work around. The tools create friction without creating security. The AppSec team drowns in ignored findings. The developers lose hours every week to false positives. And the codebase is no safer than it was before.
 
-Something has to change. I'm building [VibeGuard](https://vibeguard.io) because I believe security tooling should work **with** developers, not against them. It should be fast, accurate, integrated, and impossible to bypass — not because it blocks you, but because it's woven into how code gets written.
+Something has to change. I'm building [VibeGuard](https://github.com/rohansx/vibeguard) because I believe security tooling should work **with** developers, not against them. It should be fast, accurate, integrated, and impossible to bypass — not because it blocks you, but because it's woven into how code gets written.
 
 If you're tired of the \`.talismanrc\` whack-a-mole, the Semgrep noise, or the Snyk "ignore" button being your team's most-used feature — check out what we're building. I'd love your feedback.
 
-[VibeGuard](https://vibeguard.io) — security that works with your flow, not against it.
+[VibeGuard](https://github.com/rohansx/vibeguard) — security that works with your flow, not against it.
 `,
   author: "Rohan Sharma",
 };

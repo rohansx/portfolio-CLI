@@ -28,8 +28,14 @@ export interface BlogPost {
   summary: string;
   content: string;
   author: string;
-  isMDX?: boolean;
-  component?: React.ComponentType;
+  /** Date of the last real change to the text. */
+  updated?: string;
+  /** Shown above the post: what changed since it was written. */
+  note?: string;
+  /** Kept for old links, but not recommended. */
+  older?: boolean;
+  /** What to read after this one, and the reason. */
+  next?: { id: string; why: string };
 }
 
 export interface InputManagerState {

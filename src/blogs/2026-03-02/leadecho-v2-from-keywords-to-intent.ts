@@ -7,6 +7,10 @@ const post: BlogPost = {
   slug: "leadecho-v2-from-keywords-to-intent",
   summary:
     "GummySearch got shut down. Reddit blocks crawlers. Twitter charges $5K/mo. Keywords miss 40% of your best leads. The entire social listening category is built on a foundation that's collapsing. Here's what replaces it.",
+  older: true,
+  next: { id: '14', why: 'what happened when people could use it' },
+  updated: '2026-12-27',
+  note: 'a design note from march 2026, when i had just started building leadecho. i can’t back up the “40% of leads” figure below, so please don’t rely on it. what happened after launch is in “666 replies drafted. zero sent through leadecho.”',
   content: `
 # Social Lead Generation Is Broken. I'm Building the Fix.
 
@@ -156,7 +160,7 @@ Every post passes through a 4-stage pipeline automatically on ingestion. No manu
 
 **Stage 4 (~$0.01/post):** Lead qualification + reply drafting. Three variants — pure help, soft mention, direct recommendation. Only runs on the 3-5% with real buying intent.
 
-At 1,000 posts/day, the total AI cost is about **$0.88/day — under $30/month.** You're only spending real money on posts that actually matter.
+At 1,000 posts/day, the total AI cost is about **$1.06 to $1.26/day — under $40/month.** You're only spending real money on posts that actually matter.
 
 The result: instead of "847 unfiltered mentions," you open LeadEcho and see "7 qualified leads with pre-drafted replies." That's the difference between a tool people use for years and a tool people abandon after two days.
 

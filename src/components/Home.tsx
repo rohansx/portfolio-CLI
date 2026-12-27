@@ -1,12 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import styles from './Home.module.scss';
-import ColorScheme from './ColorScheme';
 import LaunchVideo from './LaunchVideo';
-import LocalTime from './LocalTime';
 import Note from './Note';
 import Screenshot from './Screenshot';
+import SiteFooter from './SiteFooter';
+import SiteHeader from './SiteHeader';
 import { profileData } from '../data/resume';
-import { countVisitor } from '../utils/portfolioApi';
 import {
   notes,
   projects,
@@ -22,7 +21,6 @@ import {
 } from '../data/home';
 
 interface HomeProps {
-  onNavigateBlog: () => void;
   projectData?: Array<{ name?: string; stargazers_count?: number }>;
   userData?: { public_repos?: number };
 }
@@ -101,20 +99,16 @@ function QuoteBlock({ text, who, profile, context, highlight, link, screenshot }
 }
 
 function Home({
-  onNavigateBlog,
   projectData,
   userData,
 }: HomeProps) {
   const [view, setView] = useState<View>(viewFromHash);
-  const [visitors, setVisitors] = useState<number | null>(null);
   const [section, setSection] = useState<string>();
-  const [scrolled, setScrolled] = useState(false);
   const picked = useRef(false); // clicked in the side menu: keep it until the reader scrolls
 
   useEffect(() => {
     if (view !== 'long') return undefined;
     const update = () => {
-      setScrolled(window.scrollY > 0);
       if (!picked.current) setSection(sectionInView());
     };
     const release = () => {
@@ -150,10 +144,6 @@ function Home({
     } else window.scrollTo({ top: 0, behavior });
   }, [view]);
 
-  useEffect(() => {
-    countVisitor().then(setVisitors);
-  }, []);
-
   const stars = (repo: string): number =>
     projectData?.find((p) => p?.name === repo)?.stargazers_count ?? STAR_FALLBACK[repo];
   const totalStars = Object.keys(STAR_FALLBACK).reduce((sum, repo) => sum + stars(repo), 0);
@@ -165,36 +155,11 @@ function Home({
     </Note>
   );
 
-  const navigate = (handler: () => void) => (e: React.MouseEvent) => {
-    e.preventDefault();
-    handler();
-  };
-
   const { contact, experience } = profileData;
 
   return (
     <div className={styles.page}>
-      <header className={styles.bar} data-line={view === 'long' && scrolled}>
-        <div className={styles.barInner}>
-          <h1 className={styles.nameHeading}>
-            <a href="#short" className={styles.name}>
-              rohan sharma
-            </a>
-          </h1>
-          <nav className={styles.tabs} aria-label="main">
-            <a href="#short" aria-current={view === 'short' ? 'page' : undefined}>
-              30 seconds
-            </a>
-            <a href="#long" aria-current={view === 'long' ? 'page' : undefined}>
-              everything
-            </a>
-            <a href="/blogs" onClick={navigate(onNavigateBlog)}>
-              blog
-            </a>
-            <ColorScheme />
-          </nav>
-        </div>
-      </header>
+      <SiteHeader current={view} />
 
       {view === 'long' && (
         <nav className={styles.side} aria-label="sections">
@@ -371,7 +336,7 @@ function Home({
                 <TextLink label="rawhun on chess.com" href={contact.chess} /> if you want a game.
                 bikes, whenever there’s a free morning. and physics rabbit holes: lately
                 neutrinos, before that whatever i last couldn’t stop reading about. i also{' '}
-                <a href="/blogs" onClick={navigate(onNavigateBlog)}>
+                <a href="/blogs">
                   write up
                 </a>{' '}
                 most of what i build.
@@ -396,27 +361,7 @@ function Home({
         )}
       </main>
 
-      <footer className={styles.footer}>
-        <div className={styles.footerInner}>
-          <p className={styles.links}>
-            <TextLink label="github" href={contact.github} />
-            <TextLink label="x" href={contact.twitter} />
-            <TextLink label="linkedin" href={contact.linkedin} />
-            <a href={`mailto:${contact.email}`}>email</a>
-            <a href="/resume" target="_blank" rel="noreferrer">
-              resume
-            </a>
-          </p>
-          <p className={styles.footerMeta}>
-            <LocalTime />
-            {visitors !== null && visitors > 0 && (
-              <span title="this month">
-                {visitors.toLocaleString()} {visitors === 1 ? 'visitor' : 'visitors'}
-              </span>
-            )}
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

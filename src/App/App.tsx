@@ -21,14 +21,12 @@ const App: React.FC = () => {
   const titleBarRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLDivElement>(null);
 
-  const [showBlogPage, setShowBlogPage] = useState(false);
-  const [showResumePage, setShowResumePage] = useState(false);
+  const [path, setPath] = useState(window.location.pathname);
   const [showHelp, setShowHelp] = useState(false);
   const [showPalette, setShowPalette] = useState(false);
   const [invalidCommandShake, setInvalidCommandShake] = useState(false);
   const [isMaximized, setIsMaximized] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
-  const [viewMode, setViewMode] = useState<'terminal' | 'gui'>('gui');
 
   const {
     record,
@@ -58,29 +56,46 @@ const App: React.FC = () => {
     }
   }, [record]);
 
+  // The address decides what is shown, so back and forward always work
+  const navigate = useCallback((to: string) => {
+    window.history.pushState({}, '', to);
+    setPath(window.location.pathname);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  useEffect(() => {
+    const followAddress = () => setPath(window.location.pathname);
+    // Links between pages switch without a reload
+    const followLink = (e: MouseEvent) => {
+      const link = (e.target as Element).closest('a');
+      const plainClick = e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+      if (e.defaultPrevented || !plainClick || !link || link.target) return;
+      const { origin, pathname, hash } = link;
+      const isPage = /^\/(blogs(\/.*)?|resume|terminal)?$/.test(pathname);
+      if (origin !== window.location.origin || !isPage) return;
+      if (pathname === window.location.pathname) return; // the browser handles #sections
+      e.preventDefault();
+      navigate(pathname + hash);
+    };
+    window.addEventListener('popstate', followAddress);
+    document.addEventListener('click', followLink);
+    return () => {
+      window.removeEventListener('popstate', followAddress);
+      document.removeEventListener('click', followLink);
+    };
+  }, [navigate]);
+
   // Track page views
   useEffect(() => {
-    trackPageView(window.location.pathname + window.location.search);
-  }, [showBlogPage]);
-
-  // Check for routes on mount
-  useEffect(() => {
-    const pathname = window.location.pathname;
-    if (pathname === '/resume') {
-      setShowResumePage(true);
-    } else if (pathname === '/terminal') {
-      setViewMode('terminal');
-    } else if (pathname.startsWith('/blogs')) {
-      setShowBlogPage(true);
-    }
-  }, []);
+    trackPageView(path + window.location.search);
+  }, [path]);
 
   // Listen for 'gui' command event
   useEffect(() => {
-    const handleSwitchToGui = () => setViewMode('gui');
+    const handleSwitchToGui = () => navigate('/');
     window.addEventListener('switch-to-gui', handleSwitchToGui);
     return () => window.removeEventListener('switch-to-gui', handleSwitchToGui);
-  }, []);
+  }, [navigate]);
 
   // Apply theme to body
   useEffect(() => {
@@ -224,51 +239,20 @@ const App: React.FC = () => {
     });
   };
 
-  const handleBlogNavigate = () => {
-    setShowBlogPage(true);
-    window.history.pushState({}, '', '/blogs');
-    trackPageView('/blogs');
-  };
-
-  const handleCloseBlog = () => {
-    setShowBlogPage(false);
-    window.history.pushState({}, '', '/');
-    trackPageView('/');
-  };
-
-  const handleCloseResume = () => {
-    setShowResumePage(false);
-    window.history.pushState({}, '', '/');
-    trackPageView('/');
-  };
-
-  const handleResumeNavigate = () => {
-    setShowResumePage(true);
-    window.history.pushState({}, '', '/resume');
-    trackPageView('/resume');
-  };
-
-  const handleModeToggle = () => {
-    const next = viewMode === 'terminal' ? 'gui' : 'terminal';
-    setViewMode(next);
-    window.history.pushState({}, '', next === 'terminal' ? '/terminal' : '/');
-  };
-
-  if (showResumePage) {
-    return <ResumePage onClose={handleCloseResume} />;
+  if (path === '/resume') {
+    return <ResumePage onClose={() => navigate('/')} />;
   }
 
-  if (showBlogPage) {
-    return <BlogPage onClose={handleCloseBlog} />;
+  if (path.startsWith('/blogs')) {
+    return <BlogPage path={path} />;
   }
 
   // GUI Mode
-  if (viewMode === 'gui') {
+  if (path !== '/terminal') {
     return (
       <>
         <SEO {...pages['/']} path="/" />
         <Home
-          onNavigateBlog={handleBlogNavigate}
           projectData={projectData}
           userData={userData}
         />
@@ -311,20 +295,18 @@ const App: React.FC = () => {
 
       {/* TUI Nav Bar */}
       <nav className={styles.tuiNav}>
-        <button className={styles.tuiNavItem} onClick={handleModeToggle}>
+        <button className={styles.tuiNavItem} onClick={() => navigate('/')}>
           [<span className={styles.tuiKey}>1</span> gui]
         </button>
         <a
           href="/blogs"
           className={styles.tuiNavItem}
-          onClick={(e) => { e.preventDefault(); handleBlogNavigate(); }}
         >
           [<span className={styles.tuiKey}>2</span> blog]
         </a>
         <a
           href="/resume"
           className={styles.tuiNavItem}
-          onClick={(e) => { e.preventDefault(); handleResumeNavigate(); }}
         >
           [<span className={styles.tuiKey}>3</span> resume]
         </a>
@@ -410,7 +392,7 @@ const App: React.FC = () => {
         </div>
 
         {/* Status Bar */}
-        <StatusBar mode="cli" onModeToggle={handleModeToggle} />
+        <StatusBar mode="cli" onModeToggle={() => navigate('/')} />
 
         {/* Resize handle - invisible but functional */}
         {!isMaximized && (
