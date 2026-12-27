@@ -87,13 +87,13 @@ export const projects: Project[] = [
     kind: 'go / self-hostable',
     repo: 'leadecho',
     pitch: 'find the people already asking for what you built.',
-    body: 'you give it your website. it watches reddit, x, linkedin and hacker news for people describing the problem you solve, and scores every post. it started when building the product turned out to be the easy part and finding the people who wanted it wasn’t.',
+    body: 'give it your website, and it finds posts on reddit, x, linkedin and hacker news from people who need what you make.',
     links: [
       { label: 'leadecho.app', href: 'https://leadecho.app' },
       { label: 'github', href: 'https://github.com/rohansx/leadecho' },
     ],
     outcome:
-      'built and launched solo in december 2026. on my own account it found its first leads in six minutes. in its first month it read 22,000 posts and found about 700 qualified leads. reddit turned out to be where buyers ask: 603 leads from 6,800 posts.',
+      'launched solo in december 2026. in its first month it read 22,000 posts and found about 700 real leads, 603 of them on reddit.',
     hasLaunchVideo: true,
   },
   {
@@ -101,7 +101,7 @@ export const projects: Project[] = [
     name: 'last drop lab',
     kind: 'python / open source',
     pitch: 'small problems, big experiments.',
-    body: 'pick an everyday annoyance, like chai that spills when you walk or a pizza slice that flops. play with a model of it, try a fix at home, measure the difference, and see if someone else can repeat it. i’m building it now, and the first challenges are ready to play.',
+    body: 'pick an everyday annoyance, like chai that spills when you walk, and test a fix. i’m building it now, and you can already play.',
     links: [
       { label: 'lastdroplab.com', href: 'https://lastdroplab.com' },
       { label: 'github', href: 'https://github.com/rohansx/lastdroplab' },
@@ -112,35 +112,35 @@ export const projects: Project[] = [
     name: 'convox',
     kind: 'python / voice',
     pitch: 'a live interpreter inside a phone call.',
-    body: 'two people who don’t share a language talk on the same call. each one speaks and hears their own language, in near real time, across indian languages.',
+    body: 'two people talk, and each one speaks and hears their own language. made for indian languages.',
     links: [
       { label: 'convox.ai', href: 'https://convox.ai' },
       { label: 'github', href: 'https://github.com/rohansx/convox-twilio' },
     ],
     outcome:
-      'top 50 of 2,000+ submissions at bolna symphony 2026, which came with an invitation to the voice ai summit.',
+      'top 50 of 2,000+ entries at bolna symphony 2026.',
   },
   {
     id: 'cloakpipe',
     name: 'cloakpipe',
     kind: 'rust / open source',
     repo: 'cloakpipe',
-    pitch: 'a gate between ai agents and the tools they call.',
-    body: 'an open-source control plane for ai agents. you host it yourself; it checks every tool call against rules you write, holds risky calls for a human to approve, and signs every decision.',
+    pitch: 'a safety gate for ai agents.',
+    body: 'you write the rules. it checks everything an agent tries to do, asks a human about the risky parts, and keeps a signed record.',
     links: [
       { label: 'cloakpipe.co', href: 'https://cloakpipe.co' },
       { label: 'github', href: 'https://github.com/rohansx/cloakpipe' },
     ],
     outcome:
-      'it began as a proxy that masked sensitive data before it reached a model, and that version won foss hack 2026. then it grew into the gate. also selected for claude for startups by anthropic, and for e-summit at iit bombay.',
+      'the first version hid private data from ai models and won foss hack 2026. also selected for claude for startups by anthropic, and e-summit at iit bombay.',
   },
   {
     id: 'workz',
     name: 'workz',
     kind: 'rust / cli',
     repo: 'workz',
-    pitch: 'a git worktree that’s ready to work in, in under 2 seconds.',
-    body: 'it links node_modules, target and .venv, copies .env files and keeps ports and databases apart, so several coding agents can work on one repo at the same time. it started with a worktree that needed minutes of reinstalling every single time.',
+    pitch: 'run several coding agents on one project.',
+    body: 'each one gets its own git worktree, ready in under 2 seconds, with nothing to reinstall.',
     links: [
       { label: 'github', href: 'https://github.com/rohansx/workz' },
       { label: 'why i built it', href: '/blogs/6/git-worktree-nightmare-made-me-build-workz' },
