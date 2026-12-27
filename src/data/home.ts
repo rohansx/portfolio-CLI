@@ -146,34 +146,11 @@ export const projects: Project[] = [
       { label: 'why i built it', href: '/blogs/6/git-worktree-nightmare-made-me-build-workz' },
     ],
   },
-  {
-    id: 'wardn',
-    name: 'wardn',
-    kind: 'rust / security',
-    repo: 'wardn',
-    pitch: 'let agents use api keys without ever seeing them.',
-    body: 'the agent gets a placeholder token and the real key is added at the network layer. a leaked prompt or a bad plugin has nothing to steal.',
-    links: [
-      { label: 'github', href: 'https://github.com/rohansx/wardn' },
-      { label: 'how it works', href: '/blogs/13/ai-agent-api-keys-exposed-structural-fix-wardn' },
-    ],
-  },
-  {
-    id: 'ctxgraph',
-    name: 'ctxgraph',
-    kind: 'rust / local-first',
-    repo: 'ctxgraph',
-    pitch: 'memory for ai agents and the people working with them.',
-    body: 'a context graph that lives in one sqlite file on your machine, with no graph database to run.',
-    links: [
-      { label: 'ctxgraph.io', href: 'https://ctxgraph.io' },
-      { label: 'github', href: 'https://github.com/rohansx/ctxgraph' },
-      { label: 'sqlite as a graph database', href: '/blogs/12/sqlite-as-graph-database-recursive-ctes-semantic-search' },
-    ],
-  },
 ];
 
 export const alsoBuilt: Link[] = [
+  { label: 'wardn', href: 'https://github.com/rohansx/wardn' },
+  { label: 'ctxgraph', href: 'https://ctxgraph.io' },
   { label: 'nullbox', href: 'https://github.com/rohansx/nullbox' },
   { label: 'agidb', href: 'https://github.com/rohansx/agidb' },
   { label: 'reflect', href: 'https://github.com/rohansx/reflect' },
