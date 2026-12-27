@@ -59,6 +59,13 @@ $column: 640px;
   top: 0;
   z-index: 2;
   background: var(--s-bg);
+  // always there but invisible, so nothing moves when it shows
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+
+  &[data-line='true'] {
+    border-color: var(--s-rule);
+  }
 }
 
 .barInner,
@@ -667,6 +674,7 @@ $column: 640px;
 
 .footerMeta {
   display: flex;
+  align-items: baseline;
   flex-wrap: wrap;
   gap: 4px 18px;
 }

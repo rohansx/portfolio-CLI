@@ -5,12 +5,14 @@ import { SITE } from "../data/seo";
 interface SEOProps {
   title: string;
   description: string;
+  /** The page's real address, when it isn't the one in the address bar. */
+  path?: string;
 }
 
 // Keeps the tags right while moving between pages. The first load already has
 // them in the HTML (scripts/prerender.js); Helmet takes those over.
-const SEO = ({ title, description }: SEOProps) => {
-  const url = SITE + window.location.pathname;
+const SEO = ({ title, description, path = window.location.pathname }: SEOProps) => {
+  const url = SITE + path;
   return (
     <Helmet>
       <title>{title}</title>

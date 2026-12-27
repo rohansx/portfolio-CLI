@@ -1,5 +1,5 @@
 // Runs after the build. Gives every page its own HTML file (title, description,
-// link preview, structured data, readable text), plus sitemap.xml and 404.html.
+// link preview, structured data, readable text), plus sitemap.xml.
 const fs = require('fs');
 const path = require('path');
 const ts = require('typescript');
@@ -119,9 +119,7 @@ async function main() {
     write(`${postPath(post)}/index.html`, render(template, meta, `${nav}<h1>${esc(post.title)}</h1>${plain(post.content)}`));
   });
 
-  const hidden = { url: SITE, ...pages['/'], noindex: true };
-  write('terminal/index.html', render(template, hidden, nav));
-  write('404.html', render(template, { ...hidden, title: 'Page not found | Rohan Sharma' }, `<h1>Page not found</h1>${nav}`));
+  write('terminal/index.html', render(template, { url: SITE, ...pages['/'], noindex: true }, nav));
 
   const urls = [...Object.keys(pages).map(loc => ({ loc })), ...posts.map(p => ({ loc: postPath(p), date: p.date }))];
   write(

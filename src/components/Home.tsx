@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import styles from './Home.module.scss';
 import ColorScheme from './ColorScheme';
 import LaunchVideo from './LaunchVideo';
+import LocalTime from './LocalTime';
 import Note from './Note';
 import Screenshot from './Screenshot';
 import { profileData } from '../data/resume';
@@ -106,11 +107,13 @@ function Home({
   const [view, setView] = useState<View>(viewFromHash);
   const [visitors, setVisitors] = useState<number | null>(null);
   const [section, setSection] = useState<string>();
+  const [scrolled, setScrolled] = useState(false);
   const picked = useRef(false); // clicked in the side menu: keep it until the reader scrolls
 
   useEffect(() => {
     if (view !== 'long') return undefined;
     const update = () => {
+      setScrolled(window.scrollY > 0);
       if (!picked.current) setSection(sectionInView());
     };
     const release = () => {
@@ -165,7 +168,7 @@ function Home({
 
   return (
     <div className={styles.page}>
-      <header className={styles.bar}>
+      <header className={styles.bar} data-line={view === 'long' && scrolled}>
         <div className={styles.barInner}>
           <h1 className={styles.nameHeading}>
             <a href="#short" className={styles.name}>
@@ -212,7 +215,8 @@ function Home({
             agents, tools for ai agents, and lately a product that finds your first customers.
             by day i’m {note('an ai builder at utkrusht ai', notes.utkrusht)}; the rest of the
             time i’m {note('chief figuring-out officer at cloakpipe', notes.cloakpipe)}, an
-            open-source control plane for ai agents.
+            open-source control plane for ai agents. it won foss hack 2026 and was selected for
+            claude for startups by anthropic.
           </p>
           <p className={styles.prose}>
             before this i was {note('an early engineer at myclone', notes.myclone)}, building
@@ -379,6 +383,7 @@ function Home({
             </a>
           </p>
           <p className={styles.footerMeta}>
+            <LocalTime />
             {visitors !== null && visitors > 0 && (
               <span title="this month">
                 {visitors.toLocaleString()} {visitors === 1 ? 'visitor' : 'visitors'}

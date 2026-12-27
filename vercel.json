@@ -6,8 +6,7 @@
   },
   "installCommand": "npm install --no-package-lock --legacy-peer-deps",
   "buildCommand": "npm run build:vercel",
-  "framework": null,
-  "outputDirectory": "build",
+  "framework": "create-react-app",
   "trailingSlash": false,
   "redirects": [
     {
@@ -20,17 +19,6 @@
       ],
       "destination": "https://rohan.sh/:path*",
       "permanent": true
-    }
-  ],
-  "headers": [
-    {
-      "source": "/static/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
     }
   ]
 }

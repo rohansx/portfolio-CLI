@@ -26,6 +26,6 @@ test('every page in the sitemap has its own title, canonical address and text', 
 
   assert.ok(urls.length > 10);
   assert.strictEqual(new Set(titles).size, urls.length);
-  assert.match(read('404.html'), /noindex/);
+  assert.match(read('terminal/index.html'), /noindex/);
   fs.rmSync(dir, { recursive: true });
 });

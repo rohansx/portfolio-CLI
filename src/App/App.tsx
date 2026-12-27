@@ -266,7 +266,7 @@ const App: React.FC = () => {
   if (viewMode === 'gui') {
     return (
       <>
-        <SEO {...pages['/']} />
+        <SEO {...pages['/']} path="/" />
         <Home
           onNavigateBlog={handleBlogNavigate}
           projectData={projectData}
@@ -307,7 +307,7 @@ const App: React.FC = () => {
   return (
     <div className={styles.wrapper}>
       <ParticleBackground variant="connections" />
-      <SEO {...pages['/']} />
+      <SEO {...pages['/']} path="/" />
 
       {/* TUI Nav Bar */}
       <nav className={styles.tuiNav}>
