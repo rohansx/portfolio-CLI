@@ -4,6 +4,7 @@ AI builder II at Utkrusht AI and chief figuring-out officer at CloakPipe. Builds
 
 ## Projects
 - leadecho (https://leadecho.app): self-hostable social intent monitoring. Finds people already asking for what you built on Reddit, X, LinkedIn and Hacker News.
+- last drop lab (https://lastdroplab.com): open-source community site for everyday experiments. Play with a model of a small annoyance, try a fix, measure it, and see if others can repeat it. In progress.
 - convox (https://convox.ai): a live interpreter inside a phone call; each person speaks and hears their own language.
 - cloakpipe (https://cloakpipe.co): open-source control plane for AI agents. Checks every tool call against rules, holds risky calls for human approval, signs every decision.
 - workz (https://github.com/rohansx/workz): makes git worktrees ready to work in, for running several coding agents on one repo.

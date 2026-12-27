@@ -12,6 +12,8 @@ import {
   projects,
   alsoBuilt,
   wins,
+  currentQuestion,
+  questions,
   quotes,
   Quote,
   STAR_FALLBACK,
@@ -28,7 +30,7 @@ interface HomeProps {
 
 type View = 'short' | 'long';
 
-const SECTIONS = ['built', 'work', 'kind words', 'wins', 'off the clock', 'say hi'];
+const SECTIONS = ['built', 'work', 'kind words', 'wins', 'figuring out', 'off the clock', 'say hi'];
 const sectionId = (name: string): string => name.replace(/ /g, '-');
 
 // The section being read: the last one whose heading is above a line across the
@@ -337,6 +339,30 @@ function Home({
                   </div>
                 ))}
               </div>
+            </section>
+
+            <section id="figuring-out" className={styles.section}>
+              <h2>things i’m still figuring out</h2>
+              <p className={styles.lede}>questions i can’t stop poking at.</p>
+              <div className={styles.now}>
+                <h3>{currentQuestion.ask}</h3>
+                <p>{currentQuestion.body}</p>
+                {currentQuestion.link && <TextLink {...currentQuestion.link} />}
+              </div>
+              {questions.map(({ ask, body, link }, i) => (
+                <details key={ask} className={styles.ask} open={i === 0}>
+                  <summary>{ask}</summary>
+                  <p>
+                    {body}
+                    {link && (
+                      <>
+                        {' '}
+                        <TextLink {...link} />
+                      </>
+                    )}
+                  </p>
+                </details>
+              ))}
             </section>
 
             <section id="off-the-clock" className={styles.section}>

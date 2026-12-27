@@ -97,6 +97,17 @@ export const projects: Project[] = [
     hasLaunchVideo: true,
   },
   {
+    id: 'lastdroplab',
+    name: 'last drop lab',
+    kind: 'python / open source',
+    pitch: 'small problems, big experiments.',
+    body: 'pick an everyday annoyance, like chai that spills when you walk or a pizza slice that flops. play with a model of it, try a fix at home, measure the difference, and see if someone else can repeat it. i’m building it now, and the first challenges are ready to play.',
+    links: [
+      { label: 'lastdroplab.com', href: 'https://lastdroplab.com' },
+      { label: 'github', href: 'https://github.com/rohansx/lastdroplab' },
+    ],
+  },
+  {
     id: 'convox',
     name: 'convox',
     kind: 'python / voice',
@@ -169,6 +180,39 @@ export const alsoBuilt: Link[] = [
   { label: 'tabkeep', href: 'https://github.com/rohansx/tabkeep' },
   { label: 'lobby', href: 'https://github.com/rohansx/lobby' },
   { label: 'nvidia-litellm-router', href: 'https://github.com/rohansx/nvidia-litellm-router' },
+];
+
+export interface Question {
+  ask: string;
+  body: string;
+  link?: Link;
+}
+
+// The one i'm working on now, shown as a card above the others
+export const currentQuestion: Question = {
+  ask: 'can everyday annoyances turn into real science?',
+  body: 'why does your chai spill when you walk? someone could test that tonight with one cup, and someone else could check the answer tomorrow. i want to see what happens when thousands of people do.',
+  link: { label: 'play an experiment', href: 'https://lastdroplab.com' },
+};
+
+export const questions: Question[] = [
+  {
+    ask: 'what would we build if energy were almost free?',
+    body: 'fresh water from the sea, food grown anywhere, carbon pulled back out of the air. so many impossible problems are really energy problems. i want to understand what still stands in the way, from fusion to storage, and whether ai agents could help run the experiments that get us there.',
+  },
+  {
+    ask: 'could an ai discover a new law of physics?',
+    body: 'an experiment i’d like to run: give an agent a world with unfamiliar gravity, and count how many experiments it takes to predict where a ball will land.',
+  },
+  {
+    ask: 'could agents invent their own language?',
+    body: 'give a group of agents a shared task and a handful of meaningless symbols. i want to see whether they agree on words without being taught any.',
+  },
+  {
+    ask: 'what does evolution build when there are no wheels?',
+    body: 'i started on this one. a small world in your browser evolves machines out of rods and powered hinges, to carry a parcel as far as they can. then it checks whether evolution really beat random guessing.',
+    link: { label: 'universe zero', href: 'https://github.com/rohansx/universe-zero' },
+  },
 ];
 
 export interface Win {

@@ -616,6 +616,66 @@ $column: 640px;
   }
 }
 
+// the question being worked on now
+.now {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--s-num) 14%, var(--s-bg));
+
+  h3 {
+    margin: 0 0 6px;
+  }
+
+  p {
+    margin: 0 0 10px;
+  }
+}
+
+.ask {
+  border-bottom: 1px solid var(--s-rule);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: '+';
+      color: var(--s-num);
+    }
+
+    &:hover {
+      color: var(--s-num);
+    }
+  }
+
+  &[open] summary::after {
+    content: '−';
+  }
+
+  p {
+    margin: 0 0 16px;
+    padding-right: 32px;
+    color: var(--s-dim);
+  }
+
+  p a {
+    color: var(--s-fg);
+  }
+}
+
 .sayHi {
   display: flex;
   flex-wrap: wrap;
