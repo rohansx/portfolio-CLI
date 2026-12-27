@@ -378,8 +378,8 @@ function Home({
           </p>
           <p className={styles.footerMeta}>
             {visitors !== null && visitors > 0 && (
-              <span>
-                {visitors.toLocaleString()} {visitors === 1 ? 'visitor' : 'visitors'} this month
+              <span title="this month">
+                {visitors.toLocaleString()} {visitors === 1 ? 'visitor' : 'visitors'}
               </span>
             )}
             <a href="/llms.txt">/llms.txt</a>
