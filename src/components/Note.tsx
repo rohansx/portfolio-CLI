@@ -1,9 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import styles from './Home.module.scss';
-import { NoteKind } from '../data/home';
 
 interface NoteProps {
-  kind: NoteKind;
   title: string;
   body: string;
   link?: React.ReactNode;
@@ -15,7 +13,7 @@ const CARD_ROOM = 200; // space a card needs below the phrase before it flips ab
 
 // An underlined phrase in a paragraph; hover, focus or tap opens a card beside it.
 // The parent paragraph must use styles.prose, which positions the card and dims the text.
-function Note({ kind, title, body, link, children }: NoteProps) {
+function Note({ title, body, link, children }: NoteProps) {
   const [position, setPosition] = useState<React.CSSProperties | null>(null);
   const root = useRef<HTMLSpanElement>(null);
   const trigger = useRef<HTMLSpanElement>(null);
@@ -58,7 +56,6 @@ function Note({ kind, title, body, link, children }: NoteProps) {
   return (
     <span
       ref={root}
-      className={styles[kind]}
       onMouseLeave={close}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) close();

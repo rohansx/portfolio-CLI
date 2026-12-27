@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import styles from './Home.module.scss';
 import ColorScheme from './ColorScheme';
+import LaunchVideo from './LaunchVideo';
 import Note from './Note';
+import Screenshot from './Screenshot';
 import { profileData } from '../data/resume';
 import { countVisitor } from '../utils/portfolioApi';
 import {
   notes,
-  noteKinds,
   projects,
   alsoBuilt,
   wins,
@@ -14,16 +15,11 @@ import {
   Quote,
   STAR_FALLBACK,
   GITHUB_REPOS_FALLBACK,
-  LAUNCH_VIDEO_EMBED,
-  LAUNCH_VIDEO_URL,
   Link,
   NoteContent,
-  NoteKind,
 } from '../data/home';
 
 interface HomeProps {
-  onSwitchToTerminal: () => void;
-  onNavigateResume: () => void;
   onNavigateBlog: () => void;
   projectData?: Array<{ name?: string; stargazers_count?: number }>;
   userData?: { public_repos?: number };
@@ -49,43 +45,47 @@ function TextLink({ label, href }: Link) {
   );
 }
 
-function QuoteBlock({ text, who, context, link }: Quote) {
+function GitHubMark() {
+  return (
+    <svg className={styles.mark} viewBox="0 0 16 16" role="img" aria-label="on github">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  );
+}
+
+function QuoteBlock({ text, who, profile, context, highlight, link, screenshot }: Quote) {
+  const [before, after] = highlight ? context.split(highlight) : [context];
   return (
     <figure className={styles.quote}>
       <blockquote>{text}</blockquote>
       <figcaption>
-        <strong>{who}</strong> / {context} / <TextLink {...link} />
+        {profile?.startsWith('https://github.com/') && <GitHubMark />}
+        <strong>{profile ? <TextLink label={who} href={profile} /> : who}</strong> / {before}
+        {highlight && <strong>{highlight}</strong>}
+        {after} /{' '}
+        {screenshot ? (
+          <Screenshot
+            label={screenshot.label}
+            src={screenshot.src}
+            alt={`the original from ${who}`}
+          >
+            {who} / {screenshot.caption}
+            {link && (
+              <>
+                {' '}
+                / <TextLink {...link} />
+              </>
+            )}
+          </Screenshot>
+        ) : (
+          link && <TextLink {...link} />
+        )}
       </figcaption>
     </figure>
   );
 }
 
-// The embed is only mounted once the reader opens it.
-function LaunchVideo() {
-  const [open, setOpen] = useState(false);
-  return (
-    <details className={styles.more} onToggle={(e) => setOpen(e.currentTarget.open)}>
-      <summary>watch the leadecho launch video (1:28)</summary>
-      {open && (
-        <div className={styles.video}>
-          <iframe
-            src={LAUNCH_VIDEO_EMBED}
-            title="leadecho launch video on linkedin"
-            loading="lazy"
-            allowFullScreen
-          />
-          <a href={LAUNCH_VIDEO_URL} target="_blank" rel="noopener noreferrer">
-            open it on linkedin
-          </a>
-        </div>
-      )}
-    </details>
-  );
-}
-
 function Home({
-  onSwitchToTerminal,
-  onNavigateResume,
   onNavigateBlog,
   projectData,
   userData,
@@ -145,9 +145,6 @@ function Home({
             <a href="/blogs" onClick={navigate(onNavigateBlog)}>
               blog
             </a>
-            <a href="/resume" onClick={navigate(onNavigateResume)}>
-              resume
-            </a>
             <ColorScheme />
           </nav>
         </div>
@@ -187,14 +184,6 @@ function Home({
           <p className={styles.prose}>
             away from the keyboard i ride bikes and fall down{' '}
             {note('physics rabbit holes', notes.physics)}.
-          </p>
-
-          <p className={styles.key}>
-            {(Object.keys(noteKinds) as NoteKind[]).map((kind) => (
-              <span key={kind} className={styles[kind]}>
-                {noteKinds[kind]}
-              </span>
-            ))}
           </p>
 
           {view === 'short' && (
@@ -289,7 +278,10 @@ function Home({
                   <div key={win.event} className={styles.row}>
                     <div className={styles.rowLine}>
                       <span>
-                        <strong>{win.event}</strong> / {win.result}
+                        <strong>
+                          {win.href ? <TextLink label={win.event} href={win.href} /> : win.event}
+                        </strong>{' '}
+                        / {win.result}
                       </span>
                       <span>{win.year}</span>
                     </div>
@@ -337,8 +329,8 @@ function Home({
             <TextLink label="x" href={contact.twitter} />
             <TextLink label="linkedin" href={contact.linkedin} />
             <a href={`mailto:${contact.email}`}>email</a>
-            <a href="/terminal" onClick={navigate(onSwitchToTerminal)}>
-              terminal
+            <a href="/resume" target="_blank" rel="noreferrer">
+              resume
             </a>
           </p>
           <p className={styles.footerMeta}>

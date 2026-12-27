@@ -193,27 +193,18 @@ $column: 640px;
   }
 }
 
-// Line style says what kind of thing a phrase is, so it never rests on colour alone.
-.work {
-  --line-style: solid;
-}
-
-.curious {
-  --line-style: dotted;
-}
-
 .note {
   cursor: pointer;
   text-decoration: underline;
   color: color-mix(in srgb, var(--s-num) 55%, var(--s-fg));
-  text-decoration-color: var(--s-num);
-  text-decoration-style: var(--line-style);
-  text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in srgb, var(--s-num) 65%, var(--s-bg));
+  text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 
   &[aria-expanded='true'] {
     color: var(--s-num);
     background: color-mix(in srgb, var(--s-num) 12%, transparent);
+    text-decoration-color: var(--s-num);
   }
 
   &:focus-visible {
@@ -247,24 +238,6 @@ $column: 640px;
   strong,
   a {
     color: var(--s-fg);
-  }
-}
-
-.key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-  margin-top: 24px !important;
-  font-size: 13px;
-  color: var(--s-dim);
-
-  span::before {
-    content: '';
-    display: inline-block;
-    width: 18px;
-    margin-right: 8px;
-    vertical-align: middle;
-    border-top: 2px var(--line-style) var(--s-num);
   }
 }
 
@@ -348,7 +321,140 @@ $column: 640px;
   margin-top: 32px;
 }
 
-// "how it went" and the launch video: closed until asked for
+// The launch video: a play button and what you'll see, closed until asked for
+.watch {
+  margin-top: 24px;
+
+  summary {
+    display: inline-block;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover svg {
+      fill: var(--s-fg);
+    }
+
+    strong {
+      font-weight: 400;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      text-decoration-color: color-mix(in srgb, var(--s-num) 65%, transparent);
+    }
+
+    span {
+      margin-left: 8px;
+      font-size: 13px;
+      color: var(--s-dim);
+      white-space: nowrap;
+    }
+  }
+
+  svg {
+    margin-left: 4px;
+    vertical-align: -3px;
+    width: 16px;
+    height: 16px;
+    fill: var(--s-num);
+    transition: fill 0.15s;
+  }
+}
+
+// github logo before a github name
+.mark {
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  fill: var(--s-fg);
+}
+
+// the "+" after a quote, and the popup it opens
+.shotOpen,
+.shot button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--s-dim);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--s-fg);
+    text-decoration-color: var(--s-num);
+  }
+}
+
+.shot {
+  max-width: min(920px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 1px solid var(--s-rule);
+  border-radius: 10px;
+  background: var(--s-raise);
+  color: var(--s-dim);
+  font-size: 13px;
+
+  &[open] {
+    animation: shotIn 0.18s ease-out;
+  }
+
+  // opened by hovering: same place, and the shadow dims the page without
+  // catching the mouse, so moving away still closes it
+  &[open]:not(:modal) {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    width: fit-content;
+    height: fit-content;
+    margin: auto;
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.6);
+  }
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 110px);
+    margin: 0 auto;
+  }
+
+  p {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+    padding: 12px 16px;
+  }
+}
+
+@keyframes shotIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot[open] {
+    animation: none;
+  }
+}
+
+// "how it went": closed until asked for
 .more {
   font-size: 14px;
   margin-top: 6px;
@@ -383,20 +489,14 @@ $column: 640px;
   }
 }
 
-.intro .more {
-  margin-top: 20px;
-}
-
 .video {
   margin-top: 12px;
   text-transform: none;
 
-  iframe {
+  video {
     display: block;
     width: 100%;
-    max-width: 504px;
-    height: 560px;
-    border: 0;
+    aspect-ratio: 16 / 9;
     border-radius: 8px;
     margin-bottom: 8px;
   }
@@ -408,14 +508,29 @@ $column: 640px;
 }
 
 .quote {
-  margin: 24px 0 0;
-  padding-left: 16px;
-  border-left: 1px solid var(--s-rule);
+  position: relative;
+  margin: 28px 0 0;
+  padding-left: 32px;
+
+  // the opening mark hangs in the margin
+  &::before {
+    content: '“';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    font: 48px/1 Georgia, 'Times New Roman', serif;
+    color: var(--s-num);
+  }
 
   blockquote {
     margin: 0;
     text-transform: none;
     font-size: 15px;
+    color: color-mix(in srgb, var(--s-fg) 80%, var(--s-bg));
+
+    &::after {
+      content: '”';
+    }
   }
 
   figcaption {
@@ -542,20 +657,48 @@ $column: 640px;
 }
 
 @media (max-width: 560px) {
+  .barInner,
+  .column,
+  .footerInner {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  // the tabs take the whole row, with the theme button at the far end
   .tabs {
-    gap: 14px;
+    flex: 1;
+    gap: 12px;
+
+    button {
+      margin-left: auto !important;
+    }
   }
 
   .name {
     display: none;
   }
 
-  .barInner {
-    justify-content: flex-start;
+  .introLong {
+    padding-top: 24px;
+  }
+
+  // easier to tap
+  .footer a {
+    padding: 6px 0;
   }
 
   .projectHead {
     flex-direction: column;
     gap: 0;
+  }
+}
+
+@media (max-width: 340px) {
+  .barInner {
+    font-size: 13px;
+  }
+
+  .tabs {
+    gap: 9px;
   }
 }

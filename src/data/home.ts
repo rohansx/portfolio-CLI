@@ -5,25 +5,16 @@ export interface Link {
   href: string;
 }
 
-// Sets a phrase's underline; the key under the intro explains them.
-export type NoteKind = 'work' | 'curious';
-
-export const noteKinds: Record<NoteKind, string> = {
-  work: 'something i work on',
-  curious: 'something i got curious about',
-};
-
 export interface NoteContent {
-  kind: NoteKind;
   title: string;
   body: string;
   link?: Link;
 }
 
-// The leadecho launch post on LinkedIn (1:28 video)
-export const LAUNCH_VIDEO_URL = 'https://lnkd.in/p/dVvuDsdt';
-export const LAUNCH_VIDEO_EMBED =
-  'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7538873358059249664?collapsed=1';
+// The leadecho launch video, served from public/
+export const LAUNCH_VIDEO_FILE = '/leadecho-launch.mp4';
+export const LAUNCH_VIDEO_POSTER = '/leadecho-launch.jpg';
+export const LAUNCH_POST_URL = 'https://lnkd.in/p/dVvuDsdt';
 
 // Star counts as of 2026-12-23; replaced by live numbers when GitHub answers.
 export const STAR_FALLBACK: Record<string, number> = {
@@ -37,47 +28,39 @@ export const STAR_FALLBACK: Record<string, number> = {
 // Cards behind the underlined phrases in the intro. Home fills in the live github counts.
 export const notes: Record<string, NoteContent> = {
   utkrusht: {
-    kind: 'work',
     title: 'hiring by doing the work.',
     body: 'i build the assessments: candidates get a real environment and solve rag and agent tasks in it, with nothing to set up.',
     link: { label: 'utkrusht.ai', href: 'https://utkrusht.ai' },
   },
   cloakpipe: {
-    kind: 'work',
     title: 'a gate for ai agents.',
-    body: 'it checks every tool call against rules you write, holds the risky ones for a human, and signs every decision. open source, and you host it yourself.',
+    body: 'it checks every tool call against rules you write, holds the risky ones for a human, and signs every decision. open source, and you host it yourself. won foss hack 2026, and selected for claude for startups by anthropic.',
     link: { label: 'cloakpipe.co', href: 'https://cloakpipe.co' },
   },
   myclone: {
-    kind: 'work',
     title: 'one of the first three engineers.',
     body: 'i joined in august 2024 and stayed until march 2026, helping build voice agents that handled 50,000+ conversations.',
     link: { label: 'myclone.is', href: 'https://myclone.is' },
   },
   pause: {
-    kind: 'curious',
     title: 'one pause, three jobs.',
     body: 'speech recognition, the model’s reply and speech synthesis all have to fit in it. the median was about 800 ms.',
   },
   leadecho: {
-    kind: 'work',
     title: 'find the people already asking.',
     body: 'you give it your website, and it watches reddit, x, linkedin and hacker news for people describing the problem you solve.',
     link: { label: 'leadecho.app', href: 'https://leadecho.app' },
   },
   buyers: {
-    kind: 'curious',
     title: 'it’s reddit.',
     body: 'of the roughly 700 real leads leadecho found in its first month, 603 came from there.',
   },
   github: {
-    kind: 'work',
     title: 'most are experiments; a few stuck.',
     body: '',
     link: { label: 'github.com/rohansx', href: 'https://github.com/rohansx' },
   },
   physics: {
-    kind: 'curious',
     title: 'currently: neutrinos.',
     body: 'trillions of them pass through you every second and almost never touch anything, so detectors are built deep underground and filled with thousands of tonnes of water.',
   },
@@ -138,7 +121,7 @@ export const projects: Project[] = [
       { label: 'github', href: 'https://github.com/rohansx/cloakpipe' },
     ],
     outcome:
-      'selected for e-summit at iit bombay in 2026. it began as a proxy that masked sensitive data before it reached a model, then grew into the gate.',
+      'it began as a proxy that masked sensitive data before it reached a model, and that version won foss hack 2026. then it grew into the gate. also selected for claude for startups by anthropic, and for e-summit at iit bombay.',
   },
   {
     id: 'workz',
@@ -188,7 +171,21 @@ export const alsoBuilt: Link[] = [
   { label: 'nvidia-litellm-router', href: 'https://github.com/rohansx/nvidia-litellm-router' },
 ];
 
-export const wins = [
+export interface Win {
+  event: string;
+  result: string;
+  year: string;
+  href?: string; // public results page, where there is one
+}
+
+export const wins: Win[] = [
+  {
+    event: 'foss hack',
+    result: 'winner among 800 projects, with cloakpipe',
+    year: '2026',
+    href: 'https://fossunited.org/fosshack/results?year=2026',
+  },
+  { event: 'claude for startups, anthropic', result: 'selected, with cloakpipe', year: '2026' },
   { event: 'bolna symphony', result: 'top 50 of 2,000+, with convox', year: '2026' },
   { event: 'e-summit, iit bombay', result: 'selected, with cloakpipe', year: '2026' },
   { event: 'mumbai hacks', result: 'top 10, saas professional track', year: '2024' },
@@ -199,12 +196,15 @@ export const wins = [
 export interface Quote {
   text: string; // verbatim
   who: string;
+  profile?: string;
   context: string;
-  link: Link;
+  highlight?: string; // part of the context to make stand out
+  link?: Link;
+  screenshot?: { label: string; src: string; caption: string }; // the original, shown in a popup
 }
 
 const LINKEDIN_RECS: Link = {
-  label: 'linkedin',
+  label: 'recommendation',
   href: 'https://www.linkedin.com/in/rohansx/details/recommendations/',
 };
 
@@ -212,12 +212,15 @@ export const quotes: Quote[] = [
   {
     text: 'Early days were pure experiment mode — we genuinely didn’t know what would work and what wouldn’t. Rohan absolutely thrived in that. He shipped at crazy speed, turning half-baked ideas into working prototypes almost overnight…',
     who: 'vignesh ravichandran',
-    context: 'engineering manager at snowflake, managed me at myclone',
+    profile: 'https://www.linkedin.com/in/vigneshravichandran28/',
+    context: 'engineering manager at snowflake',
+    highlight: 'snowflake',
     link: LINKEDIN_RECS,
   },
   {
     text: 'What stands out most is his adaptability he is a quick learner who easily navigates new codebases and implements unfamiliar libraries with ease. Rohan brings a proactive, problem-solving mindset to his work, and he would be a highly reliable asset to any engineering team.',
     who: 'rishikesh',
+    profile: 'https://www.linkedin.com/in/rishikeshkumar/',
     context: 'co-founder and cto at dubpro.ai, worked with me on a rag project',
     link: LINKEDIN_RECS,
   },
@@ -230,13 +233,25 @@ export const quotes: Quote[] = [
   {
     text: 'Amazing. It’s like magic. As I said, I am impressed with how you figured all of this out.',
     who: 'viggy28',
-    context: 'reviewing my custom-domain pull request at myclone',
-    link: { label: 'the review', href: '/endorsement/1.png' },
+    profile: 'https://github.com/viggy28',
+    context: 'vignesh, engineering manager at snowflake',
+    highlight: 'snowflake',
+    screenshot: {
+      label: 'pull request review',
+      src: '/endorsement/1.png',
+      caption: 'reviewing my custom-domain pull request at myclone',
+    },
   },
   {
     text: 'Massive. Kudos @rohansx in helping us achieve the agentic GTM future',
     who: 'viggy28',
-    context: 'approving a pull request at myclone',
-    link: { label: 'the review', href: '/endorsement/2.png' },
+    profile: 'https://github.com/viggy28',
+    context: 'vignesh, engineering manager at snowflake',
+    highlight: 'snowflake',
+    screenshot: {
+      label: 'pull request review',
+      src: '/endorsement/2.png',
+      caption: 'approving my pull request at myclone',
+    },
   },
 ];

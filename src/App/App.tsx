@@ -96,13 +96,6 @@ const App: React.FC = () => {
         if (isMinimized) setIsMinimized(false);
       }
 
-      // Backtick on the home page opens the terminal
-      const typing = (e.target as HTMLElement).closest?.('input, textarea');
-      if (e.key === '`' && viewMode === 'gui' && !showBlogPage && !showResumePage && !typing) {
-        e.preventDefault();
-        handleModeToggle();
-      }
-
       // F11 - Fullscreen
       if (e.key === 'F11') {
         e.preventDefault();
@@ -112,7 +105,7 @@ const App: React.FC = () => {
 
     window.addEventListener('keydown', handleGlobalKeyDown);
     return () => window.removeEventListener('keydown', handleGlobalKeyDown);
-  }, [showHelp, showPalette, isMinimized, viewMode, showBlogPage, showResumePage]);
+  }, [showHelp, showPalette, isMinimized]);
 
   const executeCommand = useCallback(
     (commandName: string): React.ReactNode => {
@@ -297,8 +290,6 @@ const App: React.FC = () => {
           url={window.location.href}
         />
         <Home
-          onSwitchToTerminal={handleModeToggle}
-          onNavigateResume={handleResumeNavigate}
           onNavigateBlog={handleBlogNavigate}
           projectData={projectData}
           userData={userData}
