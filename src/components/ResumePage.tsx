@@ -1,5 +1,7 @@
 import React from 'react';
 import ColorScheme from './ColorScheme';
+import SEO from './SEO';
+import { pages } from '../data/seo';
 import styles from './ResumePage.module.scss';
 import { resumeMarkdown } from '../data/resume';
 
@@ -95,6 +97,7 @@ const ResumePage: React.FC<ResumePageProps> = ({ onClose }) => {
 
   return (
     <div className={styles.container}>
+      <SEO {...pages['/resume']} />
       <div className={styles.actions}>
         <button onClick={onClose} className={styles.btn}>&larr; home</button>
         <button onClick={handleDownload} className={styles.btn}>download pdf</button>

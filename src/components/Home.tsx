@@ -167,9 +167,11 @@ function Home({
     <div className={styles.page}>
       <header className={styles.bar}>
         <div className={styles.barInner}>
-          <a href="#short" className={styles.name}>
-            rohan sharma
-          </a>
+          <h1 className={styles.nameHeading}>
+            <a href="#short" className={styles.name}>
+              rohan sharma
+            </a>
+          </h1>
           <nav className={styles.tabs} aria-label="main">
             <a href="#short" aria-current={view === 'short' ? 'page' : undefined}>
               30 seconds

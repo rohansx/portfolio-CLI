@@ -4,6 +4,7 @@ import blogPostsModule from "../blogs";
 import styles from "../App/App.module.scss";
 import MarkdownRenderer from "./MarkdownRenderer";
 import SEO from "./SEO";
+import { pages, postTitle } from "../data/seo";
 import {
   getAllBlogViewCounts,
   incrementBlogViewCount,
@@ -158,10 +159,8 @@ const BlogPage: React.FC<BlogPageProps> = ({ onClose }) => {
     return (
       <div className={styles.wrapperBlog}>
         <SEO
-          title={`${selectedPost.title} | Blog`}
+          title={postTitle(selectedPost.title)}
           description={selectedPost.summary}
-          image="https://avatars.githubusercontent.com/u/33249782?s=400&u=525a383fc9930aa547c76dfc0579ed44be306c86&v=4"
-          url={window.location.href}
         />
         <div className={styles.blogContainer}>
           <div className={styles.blogHeader}>
@@ -210,12 +209,7 @@ const BlogPage: React.FC<BlogPageProps> = ({ onClose }) => {
 
   return (
     <div className={styles.wrapperBlog}>
-      <SEO
-        title="Blog | Rohan Sharma"
-        description="Write-ups of things Rohan Sharma built: agent infrastructure, voice AI and developer tools."
-        image="https://avatars.githubusercontent.com/u/33249782?s=400&u=525a383fc9930aa547c76dfc0579ed44be306c86&v=4"
-        url={window.location.href}
-      />
+      <SEO {...pages["/blogs"]} />
       <div className={styles.blogContainer}>
         <div className={styles.blogHeader}>
           <a

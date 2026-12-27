@@ -5,6 +5,7 @@ import { useApp } from '../context/AppContext';
 import { parseCommandChain, grepFilter } from '../utils/commandParser';
 import { trackPageView } from '../analytics';
 import SEO from '../components/SEO';
+import { pages } from '../data/seo';
 import BlogPage from '../components/BlogPage';
 import ResumePage from '../components/ResumePage';
 import ParticleBackground from '../components/ParticleBackground';
@@ -253,24 +254,6 @@ const App: React.FC = () => {
     window.history.pushState({}, '', next === 'terminal' ? '/terminal' : '/');
   };
 
-  // SEO metadata
-  const title = 'Rohan Sharma';
-  const description =
-    'Rohan Sharma builds voice AI, agent infrastructure and open-source developer tools. Maker of leadecho, cloakpipe and workz.';
-
-  const match = window.location.pathname.match(/\/blogs\/(\d+)\/([a-z0-9-]+)/);
-  let blogTitle = title;
-  let blogDescription = description;
-
-  if (match) {
-    const [, postId] = match;
-    const post = blogPosts.find((post) => post.id === postId);
-    if (post) {
-      blogTitle = `${post.title} | ${title}`;
-      blogDescription = post.summary;
-    }
-  }
-
   if (showResumePage) {
     return <ResumePage onClose={handleCloseResume} />;
   }
@@ -283,12 +266,7 @@ const App: React.FC = () => {
   if (viewMode === 'gui') {
     return (
       <>
-        <SEO
-          title={blogTitle}
-          description={blogDescription}
-          image="https://avatars.githubusercontent.com/u/33249782?s=400&u=525a383fc9930aa547c76dfc0579ed44be306c86&v=4"
-          url={window.location.href}
-        />
+        <SEO {...pages['/']} />
         <Home
           onNavigateBlog={handleBlogNavigate}
           projectData={projectData}
@@ -329,12 +307,7 @@ const App: React.FC = () => {
   return (
     <div className={styles.wrapper}>
       <ParticleBackground variant="connections" />
-      <SEO
-        title={blogTitle}
-        description={blogDescription}
-        image="https://avatars.githubusercontent.com/u/33249782?s=400&u=525a383fc9930aa547c76dfc0579ed44be306c86&v=4"
-        url={window.location.href}
-      />
+      <SEO {...pages['/']} />
 
       {/* TUI Nav Bar */}
       <nav className={styles.tuiNav}>

@@ -83,6 +83,13 @@ $column: 640px;
   }
 }
 
+// a heading for search engines and screen readers, with no look of its own
+.nameHeading {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
 .name {
   font-weight: 600;
   padding: 16px 0;
