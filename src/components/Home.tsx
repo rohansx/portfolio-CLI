@@ -231,7 +231,7 @@ function Home({
             .
           </p>
           <p className={styles.prose}>
-            away from the keyboard i ride bikes and fall down{' '}
+            away from the keyboard i ride bikes, play rapid chess and fall down{' '}
             {note('physics rabbit holes', notes.physics)}.
           </p>
 
