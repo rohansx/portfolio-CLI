@@ -499,6 +499,7 @@ $dots: (
   color: var(--s-fg);
   line-height: 1.7;
   font-family: var(--s-font);
+  overflow-wrap: anywhere; // long urls
 
   // undo the terminal theme's global strong/em colours
   strong {

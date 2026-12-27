@@ -1,10 +1,27 @@
-import { Suspense } from "react";
+import { Component, ReactNode, Suspense } from "react";
 import { Tweet as TweetEmbed, TweetSkeleton } from "react-tweet";
 import styles from "../App/App.module.scss";
 
 interface TweetProps {
   id: string;
   caption?: string;
+}
+
+// react-tweet throws on tweets whose data it doesn't recognise. Without this,
+// one such tweet blanks the whole page.
+class TweetBoundary extends Component<
+  { fallback: ReactNode; children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
 }
 
 /**
@@ -29,15 +46,29 @@ const Tweet: React.FC<TweetProps> = ({ id, caption }) => {
 
   return (
     <div className={styles.tweetEmbed}>
-      <Suspense
+      <TweetBoundary
         fallback={
-          <div className={styles.tweetSkeleton}>
-            <TweetSkeleton />
-          </div>
+          <p>
+            <a
+              href={`https://x.com/i/status/${tweetId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              view this post on x ↗
+            </a>
+          </p>
         }
       >
-        <TweetEmbed id={tweetId} />
-      </Suspense>
+        <Suspense
+          fallback={
+            <div className={styles.tweetSkeleton}>
+              <TweetSkeleton />
+            </div>
+          }
+        >
+          <TweetEmbed id={tweetId} />
+        </Suspense>
+      </TweetBoundary>
       {caption && <div className={styles.tweetCaption}>{caption}</div>}
     </div>
   );
