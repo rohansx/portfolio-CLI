@@ -389,7 +389,6 @@ function Home({
                 {visitors.toLocaleString()} {visitors === 1 ? 'visitor' : 'visitors'}
               </span>
             )}
-            <a href="/llms.txt">/llms.txt</a>
           </p>
         </div>
       </footer>
