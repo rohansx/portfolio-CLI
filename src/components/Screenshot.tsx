@@ -8,12 +8,25 @@ interface ScreenshotProps {
   children: ReactNode; // caption under the picture
 }
 
-const OPEN_DELAY = 350; // long enough to pass over a quote without opening it
-const CLOSE_DELAY = 150; // time to cross from the quote to the popup
+const OPEN_DELAY = 100; // passing over a quote doesn't open it
+const CLOSE_DELAY = 100; // time to cross from the quote to the popup
+const EDGE = 8;
 
-// A "+" link that shows the original in a popup. With a mouse, resting on the
-// quote around it opens the same popup until the mouse leaves. Clicking opens it
-// as a real modal, where the native dialog handles Escape, focus and the backdrop.
+// Next to the quote: under it if there's room, else over it, else as low as fits.
+function place(popup: HTMLElement, quote: HTMLElement) {
+  const { top, bottom, left, width } = quote.getBoundingClientRect();
+  popup.style.left = `${left}px`;
+  popup.style.width = `${width}px`;
+  const height = popup.offsetHeight;
+  const lowest = window.innerHeight - height - EDGE;
+  const over = top - height;
+  const y = bottom <= lowest || over < EDGE ? Math.min(bottom, lowest) : over;
+  popup.style.top = `${Math.max(EDGE, y)}px`;
+}
+
+// A "+" link that shows the original in a popup. With a mouse, hovering the quote
+// around it opens the same popup beside it. Clicking opens it as a real modal,
+// where the native dialog handles Escape, focus and the backdrop.
 function Screenshot({ label, src, alt, children }: ScreenshotProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const timer = useRef<number>();
@@ -27,8 +40,10 @@ function Screenshot({ label, src, alt, children }: ScreenshotProps) {
 
   const openModal = () => {
     window.clearTimeout(timer.current);
-    if (dialog.current) dialog.current.open = false;
-    dialog.current?.showModal();
+    if (!dialog.current) return;
+    dialog.current.open = false;
+    dialog.current.removeAttribute('style');
+    dialog.current.showModal();
   };
 
   useEffect(() => {
@@ -36,38 +51,48 @@ function Screenshot({ label, src, alt, children }: ScreenshotProps) {
     const quote = popup?.closest('figure');
     if (!popup || !quote) return undefined;
 
-    const later = (open: boolean, delay: number) => {
+    const hovering = () => popup.open && !popup.matches(':modal');
+    const show = () => {
+      // the attribute, not show(), which would move the keyboard focus
+      popup.open = true;
+      place(popup, quote);
+    };
+    const hide = () => {
       window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => {
-        // the attribute, not show(), which would move the keyboard focus
-        if (!popup.matches(':modal')) popup.open = open;
-      }, delay);
+      timer.current = undefined;
+      if (hovering()) popup.open = false;
+    };
+    const onEnter = () => {
+      dismissed.current = false;
+      window.clearTimeout(timer.current);
+      timer.current = undefined;
     };
     const onMove = (e: PointerEvent) => {
       // scrolling also sends moves, but with no distance
       const moved = e.movementX !== 0 || e.movementY !== 0;
       if (e.pointerType !== 'mouse' || !moved || dismissed.current) return;
-      if (popup.open) window.clearTimeout(timer.current);
-      else later(true, OPEN_DELAY);
+      if (!popup.open && !timer.current) timer.current = window.setTimeout(show, OPEN_DELAY);
     };
-    const onEnter = () => {
-      dismissed.current = false;
+    const onLeave = () => {
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(hide, CLOSE_DELAY);
     };
-    const onLeave = () => later(false, CLOSE_DELAY);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && popup.open && !popup.matches(':modal')) close();
+      if (e.key === 'Escape' && hovering()) close();
     };
 
     quote.addEventListener('pointerenter', onEnter);
     quote.addEventListener('pointermove', onMove);
     quote.addEventListener('pointerleave', onLeave);
     document.addEventListener('keydown', onKey);
+    window.addEventListener('scroll', hide, { passive: true });
     return () => {
       window.clearTimeout(timer.current);
       quote.removeEventListener('pointerenter', onEnter);
       quote.removeEventListener('pointermove', onMove);
       quote.removeEventListener('pointerleave', onLeave);
       document.removeEventListener('keydown', onKey);
+      window.removeEventListener('scroll', hide);
     };
   }, []);
 
@@ -76,6 +101,7 @@ function Screenshot({ label, src, alt, children }: ScreenshotProps) {
       <button
         type="button"
         className={styles.shotOpen}
+        aria-label={`${label}: ${alt}`}
         aria-haspopup="dialog"
         onClick={openModal}
       >
@@ -92,8 +118,8 @@ function Screenshot({ label, src, alt, children }: ScreenshotProps) {
         onClick={(e) => e.target === e.currentTarget && close()}
       >
         <div>
-          {/* lazy: not downloaded until the dialog opens */}
-          <img src={src} alt={alt} loading="lazy" />
+          {/* small files, loaded with the page so the popup never opens empty */}
+          <img src={src} alt={alt} decoding="sync" />
           <p>
             <span>{children}</span>
             <button type="button" onClick={close}>

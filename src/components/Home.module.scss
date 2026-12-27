@@ -405,24 +405,19 @@ $column: 640px;
   font-size: 13px;
 
   &[open] {
-    animation: shotIn 0.18s ease-out;
+    animation: shotIn 0.1s ease-out;
   }
 
-  // opened by hovering: same place, and the shadow dims the page without
-  // catching the mouse, so moving away still closes it
+  // opened by hovering: beside the quote, placed by the component
   &[open]:not(:modal) {
     position: fixed;
-    inset: 0;
     z-index: 10;
-    width: fit-content;
-    height: fit-content;
-    margin: auto;
-    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.6);
+    margin: 0;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
   }
 
   &::backdrop {
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(3px);
+    background: rgba(0, 0, 0, 0.7);
   }
 
   img {
@@ -444,7 +439,6 @@ $column: 640px;
 @keyframes shotIn {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.98);
   }
 }
 
