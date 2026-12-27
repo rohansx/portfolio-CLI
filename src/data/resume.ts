@@ -55,8 +55,8 @@ AI engineer with 3+ years building production LLM systems: agentic platforms wit
 
 ## Achievements
 
-- Top 10, SaaS-Professional Track, Mumbai Hacks 2024 (Guinness World Record largest GenAI hackathon, 1500+ participants)
-- Top 10 at Disrupt'23, IIT Guwahati E-Summit (900+ teams); Top 10 at Startup Quest 2023 (400+ teams)
+- Winner, FOSS Hack 2026, with CloakPipe (800 projects); selected for Claude for Startups by Anthropic
+- Top 10, Mumbai Hacks 2024, SaaS track (largest GenAI hackathon, 1500+ people) and Disrupt'23, IIT Guwahati (900+ teams)
 - GSSOC'23 Project Administrator: led Informatician with 100+ contributors, reviewing 250+ PRs and merging ~180
 `;
 
