@@ -190,7 +190,6 @@ export const wins: Win[] = [
   { event: 'e-summit, iit bombay', result: 'selected, with cloakpipe', year: '2026' },
   { event: 'mumbai hacks', result: 'top 10, saas professional track', year: '2024' },
   { event: 'disrupt, iit guwahati', result: 'top 10 of 900+ teams', year: '2023' },
-  { event: 'startup quest', result: 'top 10 of 400+ teams', year: '2023' },
 ];
 
 export interface Quote {
