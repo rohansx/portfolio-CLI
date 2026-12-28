@@ -13,6 +13,9 @@ import { incrementBlogViewCount } from '../utils/portfolioApi';
 
 const START_HERE = 3; // the first posts in blogUtils are the ones to start with
 
+// Kept between visits to the list, so going back to it finds the same place
+let olderOpen = false;
+
 const postPath = ({ id, slug }: BlogPost): string => `/blogs/${id}/${slug}`;
 
 // In utc, because "2026-03-24" is midnight there and still the 23rd in america
@@ -63,7 +66,13 @@ function Index() {
       <PostList posts={current.slice(0, START_HERE)} />
       <h2 className={styles.section}>more writing</h2>
       <PostList posts={current.slice(START_HERE)} />
-      <details className={styles.older}>
+      <details
+        className={styles.older}
+        open={olderOpen}
+        onToggle={(e) => {
+          olderOpen = e.currentTarget.open;
+        }}
+      >
         <summary>older writing</summary>
         <PostList posts={BLOG_POSTS.filter((post) => post.older)} plain />
       </details>
