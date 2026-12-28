@@ -53,7 +53,7 @@ export const notes: Record<string, NoteContent> = {
   },
   buyers: {
     title: 'it’s reddit.',
-    body: 'of the roughly 700 posts leadecho flagged as leads in its first month, 603 came from there.',
+    body: 'of the roughly 700 posts leadecho has flagged as leads, 603 came from there.',
   },
   github: {
     title: 'most are experiments; a few stuck.',
@@ -93,7 +93,7 @@ export const projects: Project[] = [
       { label: 'github', href: 'https://github.com/rohansx/leadecho' },
     ],
     outcome:
-      'launched solo in december 2026. in its first month it read about 22,000 posts and flagged about 700 as leads, 603 of them on reddit.',
+      'launched solo in december 2026. since launch it has read about 22,000 posts and flagged about 700 as leads, 603 of them on reddit.',
     hasLaunchVideo: true,
   },
   {
